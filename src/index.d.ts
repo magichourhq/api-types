@@ -3445,7 +3445,7 @@ export type FaceSwapCreateBody = {
   assets: {
     /**
      * Choose how to swap faces:
-     * - **all-faces** (recommended) — swap all detected faces using one source image (`source_file_path` required)
+     * - **all-faces** (recommended) — swap all detected faces using one replacement image
      * - **individual-faces** — specify exact mappings using `face_mappings`
      */
     face_swap_mode?: "all-faces" | "individual-faces";
@@ -3465,10 +3465,7 @@ export type FaceSwapCreateBody = {
      */
     face_mappings?: ({
       /**
-       * The face detected from the image in `target_file_path`. The file name is in the format of `<face_frame>-<face_index>.png`. This value is corresponds to the response in the [face detection API](https://docs.magichour.ai/api-reference/files/get-face-detection-details).
-       *
-       * * The face_frame is the frame number of the face in the target image. For images, the frame number is always 0.
-       * * The face_index is the index of the face in the target image, starting from 0 going left to right.
+       * Use the exact face `path` returned by [Get face detection details](https://docs.magichour.ai/api-reference/files/get-face-detection-details) for the target image or video.
        */
       original_face: string;
       /**
@@ -7163,7 +7160,7 @@ export type FaceSwapPhotoCreateBody = {
   assets: {
     /**
      * Choose how to swap faces:
-     * - **all-faces** (recommended) — swap all detected faces using one source image (`source_file_path` required)
+     * - **all-faces** (recommended) — swap all detected faces using one replacement image
      * - **individual-faces** — specify exact mappings using `face_mappings`
      */
     face_swap_mode?: "all-faces" | "individual-faces";
@@ -7183,10 +7180,7 @@ export type FaceSwapPhotoCreateBody = {
      */
     face_mappings?: ({
       /**
-       * The face detected from the image in `target_file_path`. The file name is in the format of `<face_frame>-<face_index>.png`. This value is corresponds to the response in the [face detection API](https://docs.magichour.ai/api-reference/files/get-face-detection-details).
-       *
-       * * The face_frame is the frame number of the face in the target image. For images, the frame number is always 0.
-       * * The face_index is the index of the face in the target image, starting from 0 going left to right.
+       * Use the exact face `path` returned by [Get face detection details](https://docs.magichour.ai/api-reference/files/get-face-detection-details) for the target image or video.
        */
       original_face: string;
       /**
