@@ -2987,7 +2987,7 @@ export type AutoSubtitleGeneratorCreateBody = {
        */
       font_size?: number;
       /**
-       * Font style (e.g., normal, italic, bold)
+       * Use a style the selected Google Font offers. If it only offers Regular, set font_style to regular.
        */
       font_style?: string;
       /**
