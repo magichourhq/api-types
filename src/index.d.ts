@@ -1160,6 +1160,153 @@ export type FaceDetectionCreateResponse500 = {
   message: string;
 };
 
+export type VideoProjectsListParams = {
+  /**
+   * Only return videos with this status.
+   */
+  status?: "draft" | "queued" | "rendering" | "complete" | "error" | "canceled";
+  /**
+   * Maximum number of videos to return. Defaults to 20.
+   */
+  limit?: number;
+  /**
+   * Opaque pagination cursor from the previous response's next_cursor.
+   */
+  cursor?: string;
+};
+
+/**
+ * 200
+ */
+export type VideoProjectsListResponse = {
+  items: ({
+    /**
+     * Unique ID of the video. Use it with the [Get video Project API](https://docs.magichour.ai/api-reference/video-projects/get-video-details) to fetch status and downloads.
+     */
+    id: string;
+    /**
+     * The name of the video.
+     */
+    name: (string) | null;
+    /**
+     * The type of the video project. Possible values are ANIMATION, AUTO_SUBTITLE, VIDEO_TO_VIDEO, FACE_SWAP, TEXT_TO_VIDEO, IMAGE_TO_VIDEO, LIP_SYNC, TALKING_PHOTO, AVATAR, VIDEO_UPSCALER, VIDEO_EDITOR, CHARACTER_REPLACE, VIDEO_COLORIZER, VIDEO_WATERMARK_REMOVER, VIDEO_COLOR_GRADER, VIDEO_TRANSLATOR, MUSIC_VIDEO, VIDEO_REMIXER, MOTION_GRAPHICS, TRANSITIONS, EXTEND, AUDIO_TO_VIDEO, VIDEO_EXPANDER, UGC_AD
+     */
+    type: string;
+    created_at: string;
+    /**
+     * The status of the video. Use Get video details to follow one video.
+     */
+    status: "draft" | "queued" | "rendering" | "complete" | "error" | "canceled";
+  })[];
+  /**
+   * Cursor for the next page, or null when there are no more videos.
+   */
+  next_cursor: (string) | null;
+};
+
+/**
+ * Invalid Request
+ */
+export type VideoProjectsListResponse400 = {
+  /**
+   * Machine-readable error code.
+   *
+   * - `invalid_request`: Fix request syntax or validation errors before retrying.
+   */
+  code: "invalid_request";
+  /**
+   * Human-readable error message.
+   */
+  message: string;
+};
+
+/**
+ * Unauthorized
+ */
+export type VideoProjectsListResponse401 = {
+  /**
+   * Machine-readable error code.
+   *
+   * - `unauthorized`: Provide a valid API key before retrying.
+   */
+  code: "unauthorized";
+  /**
+   * Human-readable error message.
+   */
+  message: string;
+};
+
+/**
+ * Payment Required
+ */
+export type VideoProjectsListResponse402 = {
+  /**
+   * Machine-readable error code.
+   *
+   * - `insufficient_credits`: Purchase credits before retrying.
+   *
+   * - `subscription_required`: Start a subscription before retrying.
+   *
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   */
+  code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
+  /**
+   * Human-readable error message.
+   */
+  message: string;
+  /**
+   * Credits missing from the account balance for this request. Only present for `insufficient_credits`.
+   */
+  credit_shortfall?: number;
+  /**
+   * Account balance when the request was checked. Only present for `insufficient_credits`.
+   */
+  credits_available?: number;
+  /**
+   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   */
+  credits_required?: number;
+  /**
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   */
+  next_action?: {
+    type: "check_balance" | "update_payment_method" | "buy_credits";
+    reason: "auto_reload_pending" | "payment_failed" | "spending_limit_reached";
+  };
+};
+
+/**
+ * Not Found
+ */
+export type VideoProjectsListResponse404 = {
+  /**
+   * Machine-readable error code.
+   *
+   * - `not_found`: Check the route or resource identifier.
+   */
+  code: "not_found";
+  /**
+   * Human-readable error message.
+   */
+  message: string;
+};
+
+/**
+ * Internal Server Error
+ */
+export type VideoProjectsListResponse500 = {
+  /**
+   * Machine-readable error code.
+   *
+   * - `internal_server_error`: Retry later or contact support if the error continues.
+   */
+  code: "internal_server_error";
+  /**
+   * Human-readable error message.
+   */
+  message: string;
+};
+
 export type VideoProjectsGetParams = {
   /**
    * Unique ID of the video project. This value is returned by all of the POST APIs that create a video.
@@ -1737,7 +1884,7 @@ export type AiUgcAdCreateBody = {
   /**
    * The words the actor should speak. Character limits apply after trimming:
    * * kling-3.0: 2304 characters.
-   * * ltx-2.5: 3804 characters.
+   * * ltx-2.5: 9804 characters.
    * * veo3.1: 2500 characters.
    * LTX and Kling dialogue wrappers count toward their model prompt limit.
    */
@@ -3225,7 +3372,7 @@ export type CharacterReplaceCreateBody = {
      */
     mode?: "replace" | "animate";
     /**
-     * Optional direction. Supported by kling-3.0, kling-4.0, minimax-h3. For MiniMax H3 in replace mode, ignored and not saved when `selection_mode` is `point`; applies only to automatic person selection.
+     * Optional direction. Supported by kling-3.0, kling-4.0, minimax-h3. Maximum length in characters: `kling-3.0` 2,090 in replace mode and 2,500 in animate mode; `kling-4.0` 10,000; `minimax-h3` 2,000. Longer prompts are rejected with 422 before the project is created. For MiniMax H3 in replace mode, ignored and not saved when `selection_mode` is `point`; applies only to automatic person selection.
      */
     prompt?: string;
     /**
@@ -3767,7 +3914,7 @@ export type ImageToVideoCreateBody = {
      * * **`kling-2.6`**: 2500 characters.
      * * **`kling-3.0`**: 2500 characters.
      * * **`kling-4.0`**: 10000 characters.
-     * * **`ltx-2.5`**: 4000 characters.
+     * * **`ltx-2.5`**: 10000 characters.
      * * **`minimax-h3`**: 20000 characters.
      * * **`seedance-1.5`**: 10000 characters.
      * * **`seedance-2.0`**: 10000 characters.
@@ -4352,7 +4499,7 @@ export type TextToVideoCreateBody = {
      * * **`kling-2.6`**: 2500 characters.
      * * **`kling-3.0`**: 2500 characters.
      * * **`kling-4.0`**: 10000 characters.
-     * * **`ltx-2.5`**: 4000 characters.
+     * * **`ltx-2.5`**: 10000 characters.
      * * **`minimax-h3`**: 20000 characters.
      * * **`seedance-1.5`**: 10000 characters.
      * * **`seedance-2.0`**: 10000 characters.
@@ -8355,7 +8502,7 @@ export type AiVoiceClonerCreateBody = {
      */
     speed?: number;
     /**
-     * Text used to generate speech from the cloned voice. The character limit is 5000 characters.
+     * Text used to generate speech from the cloned voice. The character limit is 10000 characters.
      */
     prompt: string;
   };
@@ -8513,7 +8660,7 @@ export type AiVoiceGeneratorCreateBody = {
    */
   style: {
     /**
-     * Text used to generate speech. The character limit is 5000 characters.
+     * Text used to generate speech. The character limit is 10000 characters.
      */
     prompt: string;
     /**
