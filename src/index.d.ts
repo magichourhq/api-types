@@ -2066,7 +2066,7 @@ export type AiVideoEditorCreateBody = {
    */
   start_seconds?: number;
   /**
-   * End time of your clip in seconds. Must be greater than `start_seconds`. Allowed duration depends on model: `gemini-omni-1.2`: 3-15s, `wan-3.0`: 2-15s, `ltx-2.5`: 0.5-60s (30s at 1080p), `kling-4.0`: 3-30s.
+   * End time of your clip in seconds. Must be greater than `start_seconds`. Allowed duration depends on model: `gemini-omni-1.2`: 3-15s, `wan-3.0`: 2-15s, `happywan`: 2-15s, `ltx-2.5`: 0.5-60s (30s at 1080p), `kling-4.0`: 3-30s.
    */
   end_seconds: number;
   /**
@@ -2074,12 +2074,13 @@ export type AiVideoEditorCreateBody = {
    *
    * * `gemini-omni-1.2`: Best for precise clips up to 15s, references, and high-resolution output. Requires a paid tier.
    * * `wan-3.0`: High-quality video with native audio, long clips, and end-frame control. Requires a paid tier.
+   * * `happywan`: Clips up to 45 seconds with native audio and end-frame control. Requires a paid tier.
    * * `ltx-2.5`: Fastest for general scenes, long clips, audio, and rapid iteration.
    * * `kling-4.0`: Create cinematic videos with image and video references and optional audio. Requires a paid tier.
    */
-  model?: "gemini-omni-1.1" | "gemini-omni-1.2" | "wan-3.0" | "ltx-2.5" | "kling-4.0" | "gemini-omni" | "ltx-2.3";
+  model?: "gemini-omni-1.1" | "gemini-omni-1.2" | "wan-3.0" | "happywan" | "ltx-2.5" | "kling-4.0" | "gemini-omni" | "ltx-2.3";
   /**
-   * Output resolution. Defaults to `480p` for free tier and `720p` for paid. Supported per model: `gemini-omni-1.2`: 360p, 720p, 1080p, 4k; `wan-3.0`: 480p, 720p, 1080p; `ltx-2.5`: 480p, 720p, 1080p; `kling-4.0`: 720p, 1080p.
+   * Output resolution. Defaults to `480p` for free tier and `720p` for paid. Supported per model: `gemini-omni-1.2`: 360p, 720p, 1080p, 4k; `wan-3.0`: 480p, 720p, 1080p; `happywan`: 480p, 720p, 1080p; `ltx-2.5`: 480p, 720p, 1080p; `kling-4.0`: 720p, 1080p.
    */
   resolution?: "360p" | "480p" | "720p" | "1080p" | "4k";
   style: {
@@ -2091,7 +2092,7 @@ export type AiVideoEditorCreateBody = {
   /**
    * Name references without @ and refer to them as @name in style.prompt. Names must be unique, ignoring case. Maximum 10 references total. Omit for no references.
    *
-   * Reference images for gemini-omni-1.2, wan-3.0, kling-4.0.
+   * Reference images for gemini-omni-1.2, wan-3.0, happywan, kling-4.0.
    */
   references?: ({
     name: string;
@@ -3803,6 +3804,7 @@ export type ImageToVideoCreateBody = {
    * The total duration of the output video in seconds. Supported durations depend on the chosen model:
    *
    * * **`gemini-omni-1.2`**: any integer from 3 to 15
+   * * **`happywan`**: any integer from 2 to 45
    * * **`kling-2.6`**: 5, 10
    * * **`kling-3.0`**: any integer from 3 to 15
    * * **`kling-4.0`**: any integer from 3 to 30
@@ -3839,6 +3841,7 @@ export type ImageToVideoCreateBody = {
    *
    * * `default`: automatically selects a model based on subscription tier, resolution and duration.
    * * `gemini-omni-1.2`: Best for precise clips up to 15s, references, and high-resolution output.
+   * * `happywan`: Clips up to 45 seconds with native audio and end-frame control.
    * * `kling-2.6`: Best for action, motion blur, and controlled camera moves.
    * * `kling-3.0`: Best for cinematic stories, references, and optional audio.
    * * `kling-4.0`: Create cinematic videos with image and video references and optional audio.
@@ -3858,12 +3861,13 @@ export type ImageToVideoCreateBody = {
    *
    * If you specify the deprecated model value that includes the `-audio` suffix, this will be the same as included `audio` as `true`.
    */
-  model?: "default" | "minimax-h3" | "kling-4.0" | "kling-3.0" | "ltx-2.5" | "wan-2.2" | "seedance-2.5" | "wan-3.0" | "seedance-2.0-mini" | "veo3.1" | "veo3.1-lite" | "seedance-2.0" | "kling-2.6" | "gemini-omni-1.2" | "gemini-omni-1.1" | "seedance-2.0-fast" | "seedance-1.5" | "sora-2" | "ltx-2.3" | "ltx-2" | "kling-2.5" | "kling-1.6" | "seedance" | "kling-2.5-audio" | "veo3.1-audio";
+  model?: "default" | "minimax-h3" | "kling-4.0" | "kling-3.0" | "ltx-2.5" | "wan-2.2" | "seedance-2.5" | "wan-3.0" | "happywan" | "seedance-2.0-mini" | "veo3.1" | "veo3.1-lite" | "seedance-2.0" | "kling-2.6" | "gemini-omni-1.2" | "gemini-omni-1.1" | "seedance-2.0-fast" | "seedance-1.5" | "sora-2" | "ltx-2.3" | "ltx-2" | "kling-2.5" | "kling-1.6" | "seedance" | "kling-2.5-audio" | "veo3.1-audio";
   /**
    * Controls the output video resolution. With no resolution or legacy quality override, Free requests use `480p` when `model` is omitted or set to `default`. Other requests default to `720p`.
    * When you choose a specific model on Free, pass `480p` explicitly for a model that supports it.
    *
    * * **`gemini-omni-1.2`**: Supports 360p, 720p, 1080p, 4k.
+   * * **`happywan`**: Supports 480p, 720p, 1080p.
    * * **`kling-2.6`**: Supports 720p, 1080p.
    * * **`kling-3.0`**: Supports 720p, 1080p, 4k.
    * * **`kling-4.0`**: Supports 720p, 1080p.
@@ -3886,6 +3890,7 @@ export type ImageToVideoCreateBody = {
    *
    * Audio support varies by model:
    * * **`gemini-omni-1.2`**: Toggle-able: no additional credits for audio
+   * * **`happywan`**: Toggle-able: no additional credits for audio
    * * **`kling-2.6`**: Not supported
    * * **`kling-3.0`**: Toggle-able: audio adds extra credits when enabled
    * * **`kling-4.0`**: Toggle-able: no additional credits for audio
@@ -3911,6 +3916,7 @@ export type ImageToVideoCreateBody = {
      * The prompt used for the video. Maximum length depends on the model that runs, in characters:
      *
      * * **`gemini-omni-1.2`**: 10000 characters.
+     * * **`happywan`**: 10000 characters.
      * * **`kling-2.6`**: 2500 characters.
      * * **`kling-3.0`**: 2500 characters.
      * * **`kling-4.0`**: 10000 characters.
@@ -3965,6 +3971,7 @@ export type ImageToVideoCreateBody = {
      * The image to use as the last frame of the video.
      *
      * * **`gemini-omni-1.2`**: Supports 360p, 720p, 1080p, 4k. Requires a duration of 10 seconds or less.
+     * * **`happywan`**: Supports 480p, 720p, 1080p.
      * * **`kling-2.6`**: Supports 1080p.
      * * **`kling-3.0`**: Supports 720p, 1080p, 4k.
      * * **`kling-4.0`**: Supports 720p, 1080p.
@@ -4379,6 +4386,7 @@ export type TextToVideoCreateBody = {
    * The total duration of the output video in seconds. Supported durations depend on the chosen model:
    *
    * * **`gemini-omni-1.2`**: any integer from 3 to 15
+   * * **`happywan`**: any integer from 2 to 45
    * * **`kling-2.6`**: 5, 10
    * * **`kling-3.0`**: any integer from 3 to 15
    * * **`kling-4.0`**: any integer from 3 to 30
@@ -4400,6 +4408,7 @@ export type TextToVideoCreateBody = {
    * Determines the aspect ratio of the output video.
    *
    * * **`gemini-omni-1.2`**: Supports 16:9, 9:16.
+   * * **`happywan`**: Supports 16:9, 9:16, 1:1.
    * * **`kling-2.6`**: Supports 9:16, 16:9, 1:1.
    * * **`kling-3.0`**: Supports 9:16, 16:9, 1:1.
    * * **`kling-4.0`**: Supports 9:16, 16:9, 1:1.
@@ -4427,6 +4436,7 @@ export type TextToVideoCreateBody = {
    * When you choose a specific model on Free, pass `480p` explicitly for a model that supports it.
    *
    * * **`gemini-omni-1.2`**: Supports 360p, 720p, 1080p, 4k.
+   * * **`happywan`**: Supports 480p, 720p, 1080p.
    * * **`kling-2.6`**: Supports 720p, 1080p.
    * * **`kling-3.0`**: Supports 720p, 1080p, 4k.
    * * **`kling-4.0`**: Supports 720p, 1080p.
@@ -4449,6 +4459,7 @@ export type TextToVideoCreateBody = {
    *
    * * `default`: automatically selects a model based on subscription tier, resolution and duration.
    * * `gemini-omni-1.2`: Best for precise clips up to 15s, references, and high-resolution output.
+   * * `happywan`: Clips up to 45 seconds with native audio and end-frame control.
    * * `kling-2.6`: Best for action, motion blur, and controlled camera moves.
    * * `kling-3.0`: Best for cinematic stories, references, and optional audio.
    * * `kling-4.0`: Create cinematic videos with image and video references and optional audio.
@@ -4468,12 +4479,13 @@ export type TextToVideoCreateBody = {
    *
    * If you specify the deprecated model value that includes the `-audio` suffix, this will be the same as included `audio` as `true`.
    */
-  model?: "default" | "minimax-h3" | "kling-4.0" | "kling-3.0" | "ltx-2.5" | "wan-2.2" | "seedance-2.5" | "wan-3.0" | "seedance-2.0-mini" | "veo3.1" | "veo3.1-lite" | "seedance-2.0" | "kling-2.6" | "gemini-omni-1.2" | "gemini-omni-1.1" | "seedance-2.0-fast" | "seedance-1.5" | "sora-2" | "ltx-2.3" | "ltx-2" | "kling-2.5" | "kling-1.6" | "seedance" | "kling-2.5-audio" | "veo3.1-audio";
+  model?: "default" | "minimax-h3" | "kling-4.0" | "kling-3.0" | "ltx-2.5" | "wan-2.2" | "seedance-2.5" | "wan-3.0" | "happywan" | "seedance-2.0-mini" | "veo3.1" | "veo3.1-lite" | "seedance-2.0" | "kling-2.6" | "gemini-omni-1.2" | "gemini-omni-1.1" | "seedance-2.0-fast" | "seedance-1.5" | "sora-2" | "ltx-2.3" | "ltx-2" | "kling-2.5" | "kling-1.6" | "seedance" | "kling-2.5-audio" | "veo3.1-audio";
   /**
    * Whether to include audio in the video. Defaults to `false` if not specified.
    *
    * Audio support varies by model:
    * * **`gemini-omni-1.2`**: Toggle-able: no additional credits for audio
+   * * **`happywan`**: Toggle-able: no additional credits for audio
    * * **`kling-2.6`**: Not supported
    * * **`kling-3.0`**: Toggle-able: audio adds extra credits when enabled
    * * **`kling-4.0`**: Toggle-able: no additional credits for audio
@@ -4496,6 +4508,7 @@ export type TextToVideoCreateBody = {
      * The prompt used for the video. Maximum length depends on the model that runs, in characters:
      *
      * * **`gemini-omni-1.2`**: 10000 characters.
+     * * **`happywan`**: 10000 characters.
      * * **`kling-2.6`**: 2500 characters.
      * * **`kling-3.0`**: 2500 characters.
      * * **`kling-4.0`**: 10000 characters.
@@ -4531,6 +4544,7 @@ export type TextToVideoCreateBody = {
    *
    * Supported models and reference media:
    * * **`gemini-omni-1.2`**: Supports images, videos. Up to 10 references.
+   * * **`happywan`**: Supports images, audio. Up to 10 references.
    * * **`kling-3.0`**: Supports images, videos. Up to 10 references.
    * * **`kling-4.0`**: Supports images, videos. Up to 10 references.
    * * **`minimax-h3`**: Supports images, videos, audio. Up to 10 references. Video references must be 2–15 seconds each and 15 seconds combined, and are used in full. Audio references must be 2–15 seconds each and are used in full.
@@ -5860,6 +5874,10 @@ export type AiImageEditorCreateBody = {
    *   - Supported resolutions: 640px, 1k, 2k, 4k
    *   - Available for tiers: creator, pro, business
    *   - Max additional input images: 9
+   * - `nano-banana-3` - from 50 credits/image
+   *   - Supported resolutions: 640px, 1k, 2k, 4k
+   *   - Available for tiers: creator, pro, business
+   *   - Max additional input images: 9
    * - `nano-banana-pro` - from 150 credits/image
    *   - Supported resolutions: 1k, 2k, 4k
    *   - Available for tiers: creator, pro, business
@@ -5890,7 +5908,7 @@ export type AiImageEditorCreateBody = {
    *   - Max additional input images: 9
    *
    */
-  model?: "default" | "qwen-image-2.1" | "gpt-image-2" | "flux-2-klein" | "flux-3-klein" | "nano-banana-pro" | "seedream-v5-pro" | "seedream-v5-flash" | "seedream-v4.5" | "nano-banana-2.1" | "qwen-edit" | "nano-banana-2-lite" | "krea-2" | "gpt-image-2.5-flare" | "seedream-v4" | "nano-banana" | "nano-banana-2";
+  model?: "default" | "qwen-image-2.1" | "gpt-image-2" | "flux-2-klein" | "flux-3-klein" | "nano-banana-3" | "nano-banana-pro" | "seedream-v5-pro" | "seedream-v5-flash" | "seedream-v4.5" | "nano-banana-2.1" | "qwen-edit" | "nano-banana-2-lite" | "krea-2" | "gpt-image-2.5-flare" | "seedream-v4" | "nano-banana" | "nano-banana-2";
   /**
    * The aspect ratio of the output image(s). If not specified, defaults to `auto`. Ignored for `krea-2` and `flux-2-klein` when an input image is provided; the output keeps the source image's aspect ratio.
    */
@@ -5915,6 +5933,7 @@ export type AiImageEditorCreateBody = {
    * - `nano-banana-2` - 640px, 1k, 2k, 4k
    * - `nano-banana-2-lite` - 640px, 1k
    * - `nano-banana-2.1` - 640px, 1k, 2k, 4k
+   * - `nano-banana-3` - 640px, 1k, 2k, 4k
    * - `nano-banana-pro` - 1k, 2k, 4k
    * - `qwen-edit` - 640px, 1k, 2k
    * - `qwen-image-2.1` - 640px, 1k, 2k
@@ -6341,6 +6360,10 @@ export type AiImageGeneratorCreateBody = {
    *   - Supported resolutions: 640px, 1k, 2k, 4k
    *   - Available for tiers: creator, pro, business
    *   - Image count allowed: 1, 4, 9, 16
+   * - `nano-banana-3` - from 50 credits/image
+   *   - Supported resolutions: 640px, 1k, 2k, 4k
+   *   - Available for tiers: creator, pro, business
+   *   - Image count allowed: 1, 4, 9, 16
    * - `nano-banana-pro` - from 150 credits/image
    *   - Supported resolutions: 1k, 2k, 4k
    *   - Available for tiers: creator, pro, business
@@ -6374,7 +6397,7 @@ export type AiImageGeneratorCreateBody = {
    * - `seedream` - Use `seedream-v4` instead.
    *
    */
-  model?: "default" | "z-image-turbo" | "gpt-image-2" | "qwen-image-2.1" | "flux-2-klein" | "flux-3-klein" | "nano-banana-2.1" | "nano-banana-pro" | "krea-2" | "seedream-v5-pro" | "seedream-v5-flash" | "seedream-v4.5" | "nano-banana-2-lite" | "gpt-image-2.5-flare" | "seedream-v4" | "nano-banana" | "flux-schnell" | "nano-banana-2" | "seedream";
+  model?: "default" | "z-image-turbo" | "gpt-image-2" | "qwen-image-2.1" | "flux-2-klein" | "flux-3-klein" | "nano-banana-3" | "nano-banana-2.1" | "nano-banana-pro" | "krea-2" | "seedream-v5-pro" | "seedream-v5-flash" | "seedream-v4.5" | "nano-banana-2-lite" | "gpt-image-2.5-flare" | "seedream-v4" | "nano-banana" | "flux-schnell" | "nano-banana-2" | "seedream";
   /**
    * The aspect ratio of the output image(s). If not specified, defaults to `1:1` (square).
    */
@@ -6400,6 +6423,7 @@ export type AiImageGeneratorCreateBody = {
    * - `nano-banana-2` - 640px, 1k, 2k, 4k
    * - `nano-banana-2-lite` - 640px, 1k
    * - `nano-banana-2.1` - 640px, 1k, 2k, 4k
+   * - `nano-banana-3` - 640px, 1k, 2k, 4k
    * - `nano-banana-pro` - 1k, 2k, 4k
    * - `qwen-image-2.1` - 640px, 1k, 2k
    * - `seedream-v4` - 640px, 1k, 2k, 4k
@@ -6957,7 +6981,7 @@ export type AiQrCodeGeneratorCreateBody = {
    */
   name?: string;
   /**
-   * The content of the QR code.
+   * The content of the QR code, up to 1273 UTF-8 bytes.
    */
   content: string;
   style: {
