@@ -294,11 +294,11 @@ export type EstimateVideoListParams = {
    */
   start_seconds?: number;
   /**
-   * The `model` of the create request. Used by `image-to-video`, `text-to-video`, `ai-ugc-ad`, `ai-video-editor`, `character-replace`. `image-to-video` and `text-to-video` default to `default`, the model the create request picks for your plan, resolution and duration.
+   * The `model` of the create request. Used by `image-to-video`, `text-to-video`, `ai-ugc-ad`, `ai-video-editor`, `character-replace`. `image-to-video` and `text-to-video` default to `default`, the model the create request picks for your plan, resolution and duration. For `ai-video-editor`, omit the model or pass `default` to price the plan default.
    */
   model?: string;
   /**
-   * The `resolution` of the create request. Used by `image-to-video`, `text-to-video`, `ai-ugc-ad`, `ai-video-editor`, `character-replace`, `audio-to-video`, `ai-video-translator`, `ai-video-upscaler`. `image-to-video` and `text-to-video` default to the resolution the create request uses on your plan. `ai-video-translator` defaults to `480p`.
+   * The `resolution` of the create request. Used by `image-to-video`, `text-to-video`, `ai-ugc-ad`, `ai-video-editor`, `character-replace`, `audio-to-video`, `ai-video-translator`, `ai-video-upscaler`. `image-to-video`, `text-to-video` and `ai-video-editor` default to the resolution the create request uses for your model and plan. `ai-video-translator` defaults to `480p`.
    */
   resolution?: string;
   /**
@@ -506,6 +506,10 @@ export type SavedItemsListResponse = {
      * User-provided name of the saved item.
      */
     name: (string) | null;
+    /**
+     * Pass this path in the Image Editor's `assets.image_file_paths`. Collages are saved references. For a single image, include the saved item's @name in the prompt to use it as a reference, or omit the mention to edit it as a photo.
+     */
+    file_path?: string;
     assets: ({
       /**
        * Durable asset path. Pass it to a compatible API asset field without uploading it again.
@@ -1189,7 +1193,7 @@ export type VideoProjectsListResponse = {
      */
     name: (string) | null;
     /**
-     * The type of the video project. Possible values are ANIMATION, AUTO_SUBTITLE, VIDEO_TO_VIDEO, FACE_SWAP, TEXT_TO_VIDEO, IMAGE_TO_VIDEO, LIP_SYNC, TALKING_PHOTO, AVATAR, VIDEO_UPSCALER, VIDEO_EDITOR, CHARACTER_REPLACE, VIDEO_COLORIZER, VIDEO_WATERMARK_REMOVER, VIDEO_COLOR_GRADER, VIDEO_TRANSLATOR, MUSIC_VIDEO, VIDEO_REMIXER, MOTION_GRAPHICS, TRANSITIONS, EXTEND, AUDIO_TO_VIDEO, VIDEO_EXPANDER, UGC_AD
+     * The type of the video project. Possible values are ANIMATION, AUTO_SUBTITLE, VIDEO_TO_VIDEO, FACE_SWAP, TEXT_TO_VIDEO, IMAGE_TO_VIDEO, LIP_SYNC, TALKING_PHOTO, AVATAR, VIDEO_UPSCALER, VIDEO_EDITOR, CHARACTER_REPLACE, VIDEO_COLORIZER, VIDEO_WATERMARK_REMOVER, VIDEO_COLOR_GRADER, VIDEO_TRANSLATOR, MUSIC_VIDEO, VIDEO_REMIXER, MOTION_GRAPHICS, TRANSITIONS, VIDEO_IMPORT, EXTEND, AUDIO_TO_VIDEO, VIDEO_EXPANDER, UGC_AD
      */
     type: string;
     created_at: string;
@@ -1340,7 +1344,7 @@ export type VideoProjectsGetResponse = {
    */
   status: "draft" | "queued" | "rendering" | "complete" | "error" | "canceled";
   /**
-   * The type of the video project. Possible values are ANIMATION, AUTO_SUBTITLE, VIDEO_TO_VIDEO, FACE_SWAP, TEXT_TO_VIDEO, IMAGE_TO_VIDEO, LIP_SYNC, TALKING_PHOTO, AVATAR, VIDEO_UPSCALER, VIDEO_EDITOR, CHARACTER_REPLACE, VIDEO_COLORIZER, VIDEO_WATERMARK_REMOVER, VIDEO_COLOR_GRADER, VIDEO_TRANSLATOR, MUSIC_VIDEO, VIDEO_REMIXER, MOTION_GRAPHICS, TRANSITIONS, EXTEND, AUDIO_TO_VIDEO, VIDEO_EXPANDER, UGC_AD
+   * The type of the video project. Possible values are ANIMATION, AUTO_SUBTITLE, VIDEO_TO_VIDEO, FACE_SWAP, TEXT_TO_VIDEO, IMAGE_TO_VIDEO, LIP_SYNC, TALKING_PHOTO, AVATAR, VIDEO_UPSCALER, VIDEO_EDITOR, CHARACTER_REPLACE, VIDEO_COLORIZER, VIDEO_WATERMARK_REMOVER, VIDEO_COLOR_GRADER, VIDEO_TRANSLATOR, MUSIC_VIDEO, VIDEO_REMIXER, MOTION_GRAPHICS, TRANSITIONS, VIDEO_IMPORT, EXTEND, AUDIO_TO_VIDEO, VIDEO_EXPANDER, UGC_AD
    */
   type: string;
   created_at: string;
@@ -2624,6 +2628,176 @@ export type AiVideoUpscalerCreateResponse422 = {
  * Internal Server Error
  */
 export type AiVideoUpscalerCreateResponse500 = {
+  /**
+   * Machine-readable error code.
+   *
+   * - `internal_server_error`: Retry later or contact support if the error continues.
+   */
+  code: "internal_server_error";
+  /**
+   * Human-readable error message.
+   */
+  message: string;
+};
+
+/**
+ * Body
+ */
+export type VideoImportCreateBody = {
+  /**
+   * Give your video a custom name for easy identification.
+   */
+  name?: string;
+  /**
+   * End time of your clip (seconds). Must be greater than start_seconds.
+   */
+  end_seconds: number;
+  assets: {
+    /**
+     * Video to import. The file_path returned by the upload urls API.
+     */
+    video_file_path: string;
+    /**
+     * Poster image shown for the video. The file_path returned by the upload urls API.
+     */
+    image_file_path: string;
+  };
+};
+
+export type VideoImportCreateParams = {
+  "Idempotency-Key"?: string;
+};
+
+/**
+ * Success
+ */
+export type VideoImportCreateResponse = {
+  /**
+   * Unique ID of the video. Use it with the [Get video Project API](https://docs.magichour.ai/api-reference/video-projects/get-video-details) to fetch status and downloads.
+   */
+  id: string;
+  /**
+   * Deprecated: Previously represented the number of frames (original name of our credit system) used for video generation. Use 'credits_charged' instead.
+   *
+   * The amount of frames used to generate the video. If the status is not 'complete', the cost is an estimate and will be adjusted when the video completes.
+   * @deprecated
+   */
+  estimated_frame_cost: number;
+  /**
+   * The amount of credits deducted from your account to generate the video. If the status is not 'complete', this value is an estimate and may be adjusted upon completion based on the actual FPS of the output video.
+   *
+   * If video generation fails, credits will be refunded, and this field will be updated to include the refund.
+   */
+  credits_charged: number;
+};
+
+/**
+ * Invalid Request
+ */
+export type VideoImportCreateResponse400 = {
+  /**
+   * Machine-readable error code.
+   *
+   * - `invalid_request`: Fix request syntax or validation errors before retrying.
+   */
+  code: "invalid_request";
+  /**
+   * Human-readable error message.
+   */
+  message: string;
+};
+
+/**
+ * Unauthorized
+ */
+export type VideoImportCreateResponse401 = {
+  /**
+   * Machine-readable error code.
+   *
+   * - `unauthorized`: Provide a valid API key before retrying.
+   */
+  code: "unauthorized";
+  /**
+   * Human-readable error message.
+   */
+  message: string;
+};
+
+/**
+ * Payment Required
+ */
+export type VideoImportCreateResponse402 = {
+  /**
+   * Machine-readable error code.
+   *
+   * - `insufficient_credits`: Purchase credits before retrying.
+   *
+   * - `subscription_required`: Start a subscription before retrying.
+   *
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   */
+  code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
+  /**
+   * Human-readable error message.
+   */
+  message: string;
+  /**
+   * Credits missing from the account balance for this request. Only present for `insufficient_credits`.
+   */
+  credit_shortfall?: number;
+  /**
+   * Account balance when the request was checked. Only present for `insufficient_credits`.
+   */
+  credits_available?: number;
+  /**
+   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   */
+  credits_required?: number;
+  /**
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   */
+  next_action?: {
+    type: "check_balance" | "update_payment_method" | "buy_credits";
+    reason: "auto_reload_pending" | "payment_failed" | "spending_limit_reached";
+  };
+};
+
+/**
+ * Not Found
+ */
+export type VideoImportCreateResponse404 = {
+  /**
+   * Machine-readable error code.
+   *
+   * - `not_found`: Check the route or resource identifier.
+   */
+  code: "not_found";
+  /**
+   * Human-readable error message.
+   */
+  message: string;
+};
+
+/**
+ * Unprocessable Entity
+ */
+export type VideoImportCreateResponse422 = {
+  /**
+   * Machine-readable error code.
+   *
+   * - `unprocessable_entity`: Change the request values before retrying.
+   */
+  code: "unprocessable_entity";
+  /**
+   * Human-readable error message.
+   */
+  message: string;
+};
+
+/**
+ * Internal Server Error
+ */
+export type VideoImportCreateResponse500 = {
   /**
    * Machine-readable error code.
    *
@@ -5974,7 +6148,7 @@ export type AiImageEditorCreateBody = {
      */
     image_file_path?: string;
     /**
-     * The image(s) used in the edit, maximum of 10 images. This value is either
+     * Up to 10 images, including up to 5 saved references depending on the model. From `GET /v1/saved-items`, use `file_path` for a collage or a single image. Mention a single image by @name to use it as a reference. Otherwise it stays a plain photo. This value is either
      * - a direct URL to the file. The URL path must end in a supported file extension.
      * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
      *
@@ -8081,7 +8255,7 @@ export type AudioProjectsGetResponse = {
    */
   status: "draft" | "queued" | "rendering" | "complete" | "error" | "canceled";
   /**
-   * The type of the audio project. Possible values are AUDIO_TRANSLATOR, VOICE_GENERATOR, VOICE_CHANGER, VOICE_CLONER, VIDEO_TO_AUDIO, MUSIC_GENERATOR, SOUND_EFFECT_GENERATOR
+   * The type of the audio project. Possible values are AUDIO_TRANSLATOR, VOICE_GENERATOR, VOICE_CHANGER, VOICE_CLONER, VIDEO_TO_AUDIO, MUSIC_GENERATOR, SOUND_EFFECT_GENERATOR, VOICE_ENHANCER
    */
   type: string;
   created_at: string;
