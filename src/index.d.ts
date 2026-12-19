@@ -755,7 +755,7 @@ export type FilesUploadUrlsCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -779,7 +779,7 @@ export type FilesUploadUrlsCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -925,7 +925,7 @@ export type FaceDetectionGetResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -949,7 +949,7 @@ export type FaceDetectionGetResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -1084,7 +1084,7 @@ export type FaceDetectionCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -1108,7 +1108,7 @@ export type FaceDetectionCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -1247,7 +1247,7 @@ export type VideoProjectsListResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -1271,7 +1271,7 @@ export type VideoProjectsListResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -1451,7 +1451,7 @@ export type VideoProjectsGetResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -1475,7 +1475,7 @@ export type VideoProjectsGetResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -1561,7 +1561,7 @@ export type VideoProjectsDeleteResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -1585,7 +1585,7 @@ export type VideoProjectsDeleteResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -1790,7 +1790,7 @@ export type AiTalkingPhotoCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -1814,7 +1814,7 @@ export type AiTalkingPhotoCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -1977,7 +1977,7 @@ export type AiUgcAdCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -2001,7 +2001,7 @@ export type AiUgcAdCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -2192,7 +2192,7 @@ export type AiVideoEditorCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -2216,7 +2216,7 @@ export type AiVideoEditorCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -2378,7 +2378,7 @@ export type AiVideoTranslatorCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -2402,7 +2402,7 @@ export type AiVideoTranslatorCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -2560,7 +2560,7 @@ export type AiVideoUpscalerCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -2584,7 +2584,7 @@ export type AiVideoUpscalerCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -2730,7 +2730,7 @@ export type VideoImportCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -2754,7 +2754,7 @@ export type VideoImportCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -2967,7 +2967,7 @@ export type AnimationCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -2991,7 +2991,7 @@ export type AnimationCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -3167,7 +3167,7 @@ export type AudioToVideoCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -3191,7 +3191,7 @@ export type AudioToVideoCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -3406,7 +3406,7 @@ export type AutoSubtitleGeneratorCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -3430,7 +3430,7 @@ export type AutoSubtitleGeneratorCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -3640,7 +3640,7 @@ export type CharacterReplaceCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -3664,7 +3664,7 @@ export type CharacterReplaceCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -3886,7 +3886,7 @@ export type FaceSwapCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -3910,7 +3910,7 @@ export type FaceSwapCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -4244,7 +4244,7 @@ export type ImageToVideoCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -4268,7 +4268,7 @@ export type ImageToVideoCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -4474,7 +4474,7 @@ export type LipSyncCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -4498,7 +4498,7 @@ export type LipSyncCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -4821,7 +4821,7 @@ export type TextToVideoCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -4845,7 +4845,7 @@ export type TextToVideoCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -5057,7 +5057,7 @@ export type VideoToVideoCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -5081,7 +5081,7 @@ export type VideoToVideoCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -5251,7 +5251,7 @@ export type ImageProjectsGetResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -5275,7 +5275,7 @@ export type ImageProjectsGetResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -5361,7 +5361,7 @@ export type ImageProjectsDeleteResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -5385,7 +5385,7 @@ export type ImageProjectsDeleteResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -5530,7 +5530,7 @@ export type AiClothesChangerCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -5554,7 +5554,7 @@ export type AiClothesChangerCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -5763,7 +5763,7 @@ export type AiFaceEditorCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -5787,7 +5787,7 @@ export type AiFaceEditorCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -5927,7 +5927,7 @@ export type AiGifGeneratorCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -5951,7 +5951,7 @@ export type AiGifGeneratorCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -6235,7 +6235,7 @@ export type AiImageEditorCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -6259,7 +6259,7 @@ export type AiImageEditorCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -6409,7 +6409,7 @@ export type AiHeadshotGeneratorCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -6433,7 +6433,7 @@ export type AiHeadshotGeneratorCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -6718,7 +6718,7 @@ export type AiImageGeneratorCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -6742,7 +6742,7 @@ export type AiImageGeneratorCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -6910,7 +6910,7 @@ export type AiImageUpscalerCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -6934,7 +6934,7 @@ export type AiImageUpscalerCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -7078,7 +7078,7 @@ export type AiMemeGeneratorCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -7102,7 +7102,7 @@ export type AiMemeGeneratorCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -7242,7 +7242,7 @@ export type AiQrCodeGeneratorCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -7266,7 +7266,7 @@ export type AiQrCodeGeneratorCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -7423,7 +7423,7 @@ export type BodySwapCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -7447,7 +7447,7 @@ export type BodySwapCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -7626,7 +7626,7 @@ export type FaceSwapPhotoCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -7650,7 +7650,7 @@ export type FaceSwapPhotoCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -7807,7 +7807,7 @@ export type HeadSwapCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -7831,7 +7831,7 @@ export type HeadSwapCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -7986,7 +7986,7 @@ export type ImageBackgroundRemoverCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -8010,7 +8010,7 @@ export type ImageBackgroundRemoverCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -8154,7 +8154,7 @@ export type PhotoColorizerCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -8178,7 +8178,7 @@ export type PhotoColorizerCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -8339,7 +8339,7 @@ export type AudioProjectsGetResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -8363,7 +8363,7 @@ export type AudioProjectsGetResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -8449,7 +8449,7 @@ export type AudioProjectsDeleteResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -8473,7 +8473,7 @@ export type AudioProjectsDeleteResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -8600,7 +8600,7 @@ export type AiMusicGeneratorCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -8624,7 +8624,7 @@ export type AiMusicGeneratorCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -8777,7 +8777,7 @@ export type AiVoiceClonerCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -8801,7 +8801,7 @@ export type AiVoiceClonerCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -8947,7 +8947,7 @@ export type AiVoiceGeneratorCreateResponse402 = {
   /**
    * Machine-readable error code.
    *
-   * - `insufficient_credits`: Purchase credits before retrying.
+   * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
    * - `subscription_required`: Start a subscription before retrying.
    *
@@ -8971,7 +8971,7 @@ export type AiVoiceGeneratorCreateResponse402 = {
    */
   credits_required?: number;
   /**
-   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on image-to-video requests from an account with Auto Reload on. `check_balance`: a refill is processing; resubmit the same request once the account balance covers it.
+   * What the account owner can do about the rejection, when the API knows more than the error code says. Currently only present for `insufficient_credits` on video, image, or audio creation requests from an account with Auto Reload on. `check_balance` means a refill is processing. Resubmit the same request once the account balance covers it.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
