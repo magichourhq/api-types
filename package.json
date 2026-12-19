@@ -1,6 +1,6 @@
 {
   "name": "@magichourhq/api-types",
-  "version": "0.3.13",
+  "version": "0.3.14",
   "description": "Internal TypeScript types for the Magic Hour API",
   "type": "module",
   "license": "MIT",
