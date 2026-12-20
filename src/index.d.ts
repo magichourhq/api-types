@@ -189,7 +189,7 @@ export type EstimateImageListParams = {
    */
   model?: string;
   /**
-   * The `resolution` of the create request. Used by `ai-image-generator`, `ai-image-editor`, `body-swap`. One of `640px`, `1k`, `2k`, `4k`. `ai-image-generator` and `ai-image-editor` default to the resolution the create request uses for your model and plan.
+   * The `resolution` of the create request. Used by `ai-image-generator`, `ai-image-editor`, `body-swap`, `head-swap`, `face-swap-photo`. One of `640px`, `1k`, `2k`, `4k`. `ai-image-generator` and `ai-image-editor` default to the resolution the create request uses for your model and plan.
    */
   resolution?: string;
   /**
@@ -298,7 +298,7 @@ export type EstimateVideoListParams = {
    */
   model?: string;
   /**
-   * The `resolution` of the create request. Used by `image-to-video`, `text-to-video`, `ai-ugc-ad`, `ai-video-editor`, `character-replace`, `audio-to-video`, `ai-video-translator`, `ai-video-upscaler`. `image-to-video`, `text-to-video` and `ai-video-editor` default to the resolution the create request uses for your model and plan. `ai-video-translator` defaults to `480p`.
+   * The `resolution` of the create request. Used by `image-to-video`, `text-to-video`, `ai-ugc-ad`, `ai-video-editor`, `character-replace`, `audio-to-video`, `ai-video-translator`, `ai-video-upscaler`, `face-swap`. `image-to-video`, `text-to-video` and `ai-video-editor` default to the resolution the create request uses for your model and plan. `ai-video-translator` and `face-swap` default to `480p`.
    */
   resolution?: string;
   /**
@@ -1020,12 +1020,10 @@ export type FaceDetectionCreateBody = {
    */
   assets: {
     /**
-     * This is the image or video where the face will be detected. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * This is the image or video where the face will be detected. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     target_file_path: string;
   };
@@ -1662,21 +1660,17 @@ export type AiTalkingPhotoCreateBody = {
    */
   assets: {
     /**
-     * The source image to animate. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * The source image to animate. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     image_file_path: string;
     /**
-     * The audio file to sync with the image. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * The audio file to sync with the image. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     audio_file_path: string;
   };
@@ -1876,12 +1870,10 @@ export type AiTalkingPhotoCreateResponse500 = {
 export type AiUgcAdCreateBody = {
   assets: {
     /**
-     * Prepared image to animate. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * Prepared image to animate. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     image_file_path: string;
   };
@@ -2101,12 +2093,10 @@ export type AiVideoEditorCreateBody = {
   references?: ({
     name: string;
     /**
-     * This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     file_path: string;
   })[];
@@ -2115,12 +2105,10 @@ export type AiVideoEditorCreateBody = {
    */
   assets: {
     /**
-     * The video to edit. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * The video to edit. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     video_file_path: string;
   };
@@ -2293,7 +2281,7 @@ export type AiVideoTranslatorCreateBody = {
    */
   target_language: "English" | "Chinese (Simplified)" | "Hindi" | "Spanish" | "Arabic" | "French" | "Afrikaans" | "Bengali" | "Bulgarian" | "Catalan" | "Croatian" | "Czech" | "Danish" | "Dutch" | "Estonian" | "Finnish" | "German" | "Greek" | "Gujarati" | "Hebrew" | "Hungarian" | "Indonesian" | "Italian" | "Japanese" | "Kannada" | "Kazakh" | "Korean" | "Latvian" | "Lithuanian" | "Malay" | "Malayalam" | "Marathi" | "Norwegian" | "Persian" | "Polish" | "Portuguese" | "Punjabi" | "Romanian" | "Russian" | "Serbian" | "Slovak" | "Slovenian" | "Swahili" | "Swedish" | "Tamil" | "Telugu" | "Thai" | "Chinese (Traditional)" | "Turkish" | "Ukrainian" | "Urdu" | "Vietnamese" | "Welsh";
   /**
-   * Output video resolution. Defaults to 480p. 720p and 1080p require a paid plan.
+   * Output video resolution. Defaults to 480p. 720p and 1080p require a paid account.
    */
   resolution?: "480p" | "720p" | "1080p";
   /**
@@ -2301,12 +2289,10 @@ export type AiVideoTranslatorCreateBody = {
    */
   assets: {
     /**
-     * Source video containing the speech to translate. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * Source video containing the speech to translate. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     video_file_path: string;
   };
@@ -2475,7 +2461,7 @@ export type AiVideoUpscalerCreateBody = {
    */
   end_seconds: number;
   /**
-   * Output resolution. `720p` and `1080p` set the output's short side, `2k` and `4k` its long side; the aspect ratio is kept. Requires a paid plan.
+   * Requires a paid account. `720p` and `1080p` set the shorter side of the output. `2k` and `4k` set the longer side. The aspect ratio stays the same.
    */
   resolution: "720p" | "1080p" | "2k" | "4k";
   /**
@@ -2483,12 +2469,10 @@ export type AiVideoUpscalerCreateBody = {
    */
   assets: {
     /**
-     * Video to upscale. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * Video to upscale. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     video_file_path: string;
   };
@@ -2877,12 +2861,10 @@ export type AnimationCreateBody = {
      */
     audio_source: "none" | "file" | "youtube";
     /**
-     * The path of the input audio. This field is required if `audio_source` is `file`. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * The path of the input audio. This field is required if `audio_source` is `file`. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     audio_file_path?: string;
     /**
@@ -2890,12 +2872,10 @@ export type AnimationCreateBody = {
      */
     youtube_url?: string;
     /**
-     * An initial image to use a the first frame of the video. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * An initial image to use a the first frame of the video. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     image_file_path?: string;
   };
@@ -3072,21 +3052,17 @@ export type AudioToVideoCreateBody = {
    */
   assets: {
     /**
-     * The path of the audio file. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * The path of the audio file. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     audio_file_path: string;
     /**
-     * Reference image for the initial frame of the video. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * Reference image for the initial frame of the video. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     image_file_path?: string;
   };
@@ -3268,12 +3244,10 @@ export type AutoSubtitleGeneratorCreateBody = {
    */
   assets: {
     /**
-     * This is the video used to add subtitles. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * This is the video used to add subtitles. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     video_file_path: string;
   };
@@ -3520,21 +3494,17 @@ export type CharacterReplaceCreateBody = {
    */
   assets: {
     /**
-     * Source video containing the subject to replace or animate. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * Source video containing the subject to replace or animate. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     video_file_path: string;
     /**
-     * Reference character image used as the replacement or animation target. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * Reference character image used as the replacement or animation target. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     image_file_path: string;
   };
@@ -3729,6 +3699,10 @@ export type FaceSwapCreateBody = {
    */
   name?: string;
   /**
+   * Defaults to 480p. 720p and higher require a paid account. Each started second is billed at the selected resolution. The source video limits output resolution.
+   */
+  resolution?: "480p" | "720p" | "1080p" | "4k";
+  /**
    * `height` is deprecated and no longer influences the output video's resolution.
    *
    * This field is retained only for backward compatibility and will be removed in a future release.
@@ -3774,12 +3748,10 @@ export type FaceSwapCreateBody = {
     /**
      * The path of the input image with the face to be swapped.  The value is required if `face_swap_mode` is `all-faces`.
      *
-     * This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     image_file_path?: string;
     /**
@@ -3791,12 +3763,10 @@ export type FaceSwapCreateBody = {
        */
       original_face: string;
       /**
-       * The face image that will be used to replace the face in the `original_face`. This value is either
-       * - a direct URL to the file. The URL path must end in a supported file extension.
-       * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+       * The face image that will be used to replace the face in the `original_face`. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
        *
-       * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-       *
+       * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+       * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
        */
       new_face: string;
     })[];
@@ -3805,12 +3775,10 @@ export type FaceSwapCreateBody = {
      */
     video_source: "file" | "youtube";
     /**
-     * Your video file. Required if `video_source` is `file`. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * Your video file. Required if `video_source` is `file`. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     video_file_path?: string;
     /**
@@ -3975,7 +3943,7 @@ export type ImageToVideoCreateBody = {
    */
   name?: string;
   /**
-   * The total duration of the output video in seconds. Supported durations depend on the chosen model:
+   * Output duration in seconds. On Free, choose up to 10 seconds unless you've bought a qualifying credit pack or completed an Auto Reload. The selected model must also support the duration.
    *
    * * **`gemini-omni-1.2`**: any integer from 3 to 15
    * * **`happywan`**: any integer from 2 to 45
@@ -4014,7 +3982,7 @@ export type ImageToVideoCreateBody = {
   /**
    * The AI model to use for video generation.
    *
-   * * `default`: automatically selects a model based on subscription tier, resolution and duration.
+   * * `default`: selects a model based on your account's model access, resolution, and duration. A qualifying credit pack purchase or a successful Auto Reload gives a Free account Creator-level model access.
    * * `gemini-omni-1.2`: Best for precise clips up to 15s, references, and high-resolution output.
    * * `happywan`: Clips up to 45 seconds with native audio and end-frame control.
    * * `kling-2.6`: Best for action, motion blur, and controlled camera moves.
@@ -4039,8 +4007,8 @@ export type ImageToVideoCreateBody = {
    */
   model?: "default" | "minimax-h3" | "kling-4.5-preview" | "kling-4.0" | "kling-3.0" | "ltx-2.5" | "wan-2.2" | "seedance-2.5" | "wan-3.0" | "happywan" | "seedance-2.0-mini" | "veo3.1" | "veo3.1-lite" | "seedance-2.0" | "kling-2.6" | "gemini-omni-1.2" | "gemini-omni-1.1" | "seedance-2.0-fast" | "seedance-1.5" | "sora-2" | "ltx-2.3" | "ltx-2" | "kling-2.5" | "kling-1.6" | "seedance" | "kling-2.5-audio" | "veo3.1-audio";
   /**
-   * Controls the output video resolution. With no resolution or legacy quality override, Free requests use `480p` when `model` is omitted or set to `default`. Other requests default to `720p`.
-   * When you choose a specific model on Free, pass `480p` explicitly for a model that supports it.
+   * If you omit the resolution and legacy quality settings, the API uses `720p` or the model's fallback. On Free before a qualifying credit pack purchase or successful Auto Reload, omitting `model` or setting it to `default` uses `480p` instead.
+   * If you select a model, specify a resolution your account and model support, such as `480p` for `ltx-2.5`.
    *
    * * **`gemini-omni-1.2`**: Supports 360p, 720p, 1080p, 4k.
    * * **`happywan`**: Supports 480p, 720p, 1080p.
@@ -4111,7 +4079,7 @@ export type ImageToVideoCreateBody = {
      * * **`wan-2.2`**: 10000 characters.
      * * **`wan-3.0`**: 10000 characters.
      *
-     * For `default`, the limit of the automatically selected model applies. Selection depends on subscription tier, resolution and duration. Specify an explicit model to use a known prompt limit. Prompts exceeding the effective model's limit are rejected, not truncated.
+     * For `default`, the limit of the automatically selected model applies. Selection depends on your account's model access, resolution, and duration. Specify an explicit model to use a known prompt limit. Prompts exceeding the effective model's limit are rejected, not truncated.
      */
     prompt?: string;
     /**
@@ -4138,12 +4106,10 @@ export type ImageToVideoCreateBody = {
    */
   assets: {
     /**
-     * The path of the image file. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * The path of the image file. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     image_file_path: string;
     /**
@@ -4167,12 +4133,10 @@ export type ImageToVideoCreateBody = {
      * * **`wan-2.2`**: Not supported
      * * **`wan-3.0`**: Supports 480p, 720p, 1080p.
      *
-     * This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     end_image_file_path?: string;
   };
@@ -4333,6 +4297,10 @@ export type LipSyncCreateBody = {
    */
   name?: string;
   /**
+   * Defaults to 480p. 720p and higher require a paid account. Each started second is billed at the selected resolution. The source video limits output resolution.
+   */
+  resolution?: "480p" | "720p" | "1080p" | "4k";
+  /**
    * `height` is deprecated and no longer influences the output video's resolution.
    *
    * This field is retained only for backward compatibility and will be removed in a future release.
@@ -4355,7 +4323,7 @@ export type LipSyncCreateBody = {
    */
   end_seconds: number;
   /**
-   * Defines the maximum FPS (frames per second) for the output video. If the input video's FPS is lower than this limit, the output video will retain the input FPS. This is useful for reducing unnecessary frame usage in scenarios where high FPS is not required.
+   * Caps the output frame rate. This does not change the price.
    */
   max_fps_limit?: number;
   /**
@@ -4363,12 +4331,10 @@ export type LipSyncCreateBody = {
    */
   assets: {
     /**
-     * The path of the audio file. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * The path of the audio file. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     audio_file_path: string;
     /**
@@ -4376,12 +4342,10 @@ export type LipSyncCreateBody = {
      */
     video_source: "file" | "youtube";
     /**
-     * Your video file. Required if `video_source` is `file`. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * Your video file. Required if `video_source` is `file`. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     video_file_path?: string;
     /**
@@ -4394,15 +4358,12 @@ export type LipSyncCreateBody = {
    */
   style?: {
     /**
-     * A specific version of our lip sync system, optimized for different needs.
-     * * `lite` -  Fast lip sync - best for simple videos. Costs 1 credit per frame of video.
-     * * `standard` -  Natural, accurate lip sync - best for most creators. Requires visible mouth movement in the opening seconds of the input video. Costs 1 credit per frame of video.
-     * * `pro` -  Premium fidelity with enhanced detail - best for professionals. Requires visible mouth movement in the opening seconds of the input video. Costs 2 credits per frame of video.
+     * Choose a lip sync mode. Pricing is per started second at the selected resolution.
+     * * `lite` - Fast lip sync - best for simple videos.
+     * * `standard` - Natural, accurate lip sync - best for most creators. Requires visible mouth movement in the opening seconds of the input video.
+     * * `pro` - Premium fidelity with enhanced detail - best for professionals. Requires visible mouth movement in the opening seconds of the input video. Requires a paid account and costs twice the standard rate.
      *
      * If your source is a still image, including a still image saved as a static video, use [AI Talking Photo](https://docs.magichour.ai/api-reference/video-projects/ai-talking-photo) with the original image and your audio instead.
-     *
-     * Note: `pro` is only available for users on Creator, Pro, and Business tiers.
-     *
      */
     generation_mode?: "lite" | "standard" | "pro";
   };
@@ -4563,7 +4524,7 @@ export type TextToVideoCreateBody = {
    */
   name?: string;
   /**
-   * The total duration of the output video in seconds. Supported durations depend on the chosen model:
+   * Output duration in seconds. On Free, choose up to 10 seconds unless you've bought a qualifying credit pack or completed an Auto Reload. The selected model must also support the duration.
    *
    * * **`gemini-omni-1.2`**: any integer from 3 to 15
    * * **`happywan`**: any integer from 2 to 45
@@ -4614,8 +4575,8 @@ export type TextToVideoCreateBody = {
    */
   orientation?: "portrait" | "landscape" | "square";
   /**
-   * Controls the output video resolution. With no resolution or legacy quality override, Free requests use `480p` when `model` is omitted or set to `default`. Other requests default to `720p`.
-   * When you choose a specific model on Free, pass `480p` explicitly for a model that supports it.
+   * If you omit the resolution and legacy quality settings, the API uses `720p` or the model's fallback. On Free before a qualifying credit pack purchase or successful Auto Reload, omitting `model` or setting it to `default` uses `480p` instead.
+   * If you select a model, specify a resolution your account and model support, such as `480p` for `ltx-2.5`.
    *
    * * **`gemini-omni-1.2`**: Supports 360p, 720p, 1080p, 4k.
    * * **`happywan`**: Supports 480p, 720p, 1080p.
@@ -4640,7 +4601,7 @@ export type TextToVideoCreateBody = {
   /**
    * The AI model to use for video generation.
    *
-   * * `default`: automatically selects a model based on subscription tier, resolution and duration.
+   * * `default`: selects a model based on your account's model access, resolution, and duration. A qualifying credit pack purchase or a successful Auto Reload gives a Free account Creator-level model access.
    * * `gemini-omni-1.2`: Best for precise clips up to 15s, references, and high-resolution output.
    * * `happywan`: Clips up to 45 seconds with native audio and end-frame control.
    * * `kling-2.6`: Best for action, motion blur, and controlled camera moves.
@@ -4710,7 +4671,7 @@ export type TextToVideoCreateBody = {
      * * **`wan-2.2`**: 10000 characters.
      * * **`wan-3.0`**: 10000 characters.
      *
-     * For `default`, the limit of the automatically selected model applies. Selection depends on subscription tier, resolution and duration. Specify an explicit model to use a known prompt limit. Prompts exceeding the effective model's limit are rejected, not truncated.
+     * For `default`, the limit of the automatically selected model applies. Selection depends on your account's model access, resolution, and duration. Specify an explicit model to use a known prompt limit. Prompts exceeding the effective model's limit are rejected, not truncated.
      */
     prompt: string;
     /**
@@ -4744,12 +4705,10 @@ export type TextToVideoCreateBody = {
   references?: ({
     name: string;
     /**
-     * This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     file_path: string;
   })[];
@@ -4972,12 +4931,10 @@ export type VideoToVideoCreateBody = {
      */
     video_source: "file" | "youtube";
     /**
-     * Your video file. Required if `video_source` is `file`. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * Your video file. Required if `video_source` is `file`. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     video_file_path?: string;
     /**
@@ -5438,21 +5395,17 @@ export type AiClothesChangerCreateBody = {
    */
   assets: {
     /**
-     * The image with the person. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * The image with the person. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     person_file_path: string;
     /**
-     * The image of the outfit. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * The image of the outfit. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     garment_file_path: string;
     /**
@@ -5623,12 +5576,10 @@ export type AiFaceEditorCreateBody = {
    */
   assets: {
     /**
-     * This is the image whose face will be edited. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * This is the image whose face will be edited. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     image_file_path: string;
   };
@@ -6150,22 +6101,18 @@ export type AiImageEditorCreateBody = {
    */
   assets: {
     /**
-     * Deprecated: Please use `image_file_paths` instead as edits with multiple images are now supported. The image used in the edit. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * Deprecated: Please use `image_file_paths` instead as edits with multiple images are now supported. The image used in the edit. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      * @deprecated
      */
     image_file_path?: string;
     /**
-     * Up to 10 images, including up to 5 saved references depending on the model. From `GET /v1/saved-items`, use `file_path` for a collage or a single image. Mention a single image by @name to use it as a reference. Otherwise it stays a plain photo. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * Up to 10 images, including up to 5 saved references depending on the model. From `GET /v1/saved-items`, use `file_path` for a collage or a single image. Mention a single image by @name to use it as a reference. Otherwise it stays a plain photo. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     image_file_paths?: (string)[];
   };
@@ -6334,12 +6281,10 @@ export type AiHeadshotGeneratorCreateBody = {
    */
   assets: {
     /**
-     * The image used to generate the headshot. This image must contain one detectable face. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * The image used to generate the headshot. This image must contain one detectable face. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     image_file_path: string;
   };
@@ -6807,9 +6752,7 @@ export type AiImageUpscalerCreateBody = {
    */
   name?: string;
   /**
-   * How much to scale the image. Must be either 2 or 4.
-   *
-   * Note: 4x upscale is only available on Creator, Pro, or Business tier.
+   * Set the scale factor to 2 or 4. On Free, use 2 unless you've bought a qualifying credit pack or completed an Auto Reload. Either purchase unlocks 4x upscaling. Creator, Pro, and Business support both scale factors.
    */
   scale_factor: number;
   /**
@@ -6835,12 +6778,10 @@ export type AiImageUpscalerCreateBody = {
    */
   assets: {
     /**
-     * The image to upscale. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * The image to upscale, up to 4096 pixels on each side. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     * . The maximum input image size is 4096x4096px.
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     image_file_path: string;
   };
@@ -7339,21 +7280,17 @@ export type BodySwapCreateBody = {
    */
   assets: {
     /**
-     * Image of the person to place into the scene. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * Image of the person to place into the scene. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     person_file_path: string;
     /**
-     * Original scene image (background). This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * Original scene image (background). Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     scene_file_path: string;
   };
@@ -7512,6 +7449,10 @@ export type FaceSwapPhotoCreateBody = {
    */
   name?: string;
   /**
+   * 1k and higher require a paid account. Omit this field to keep the default resolution limit and flat rate.
+   */
+  resolution?: "640px" | "1k" | "2k" | "4k";
+  /**
    * Provide the assets for face swap photo
    */
   assets: {
@@ -7524,12 +7465,10 @@ export type FaceSwapPhotoCreateBody = {
     /**
      * This is the image from which the face is extracted. The value is required if `face_swap_mode` is `all-faces`.
      *
-     * This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     source_file_path?: string;
     /**
@@ -7541,22 +7480,18 @@ export type FaceSwapPhotoCreateBody = {
        */
       original_face: string;
       /**
-       * The face image that will be used to replace the face in the `original_face`. This value is either
-       * - a direct URL to the file. The URL path must end in a supported file extension.
-       * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+       * The face image that will be used to replace the face in the `original_face`. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
        *
-       * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-       *
+       * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+       * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
        */
       new_face: string;
     })[];
     /**
-     * This is the image where the face from the source image will be placed. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * This is the image where the face from the source image will be placed. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     target_file_path: string;
   };
@@ -7715,7 +7650,12 @@ export type HeadSwapCreateBody = {
    */
   name?: string;
   /**
-   * Constrains the larger dimension (height or width) of the output. Omit to use the maximum allowed for your plan (capped at 2048px). Values above your plan maximum are clamped down to your plan's maximum.
+   * 1k and 2k require a paid account. This setting overrides `max_resolution`.
+   */
+  resolution?: "640px" | "1k" | "2k";
+  /**
+   * Deprecated: use `resolution`. Still accepted as a larger-dimension cap, limited by your plan (up to 2048px). Ignored when `resolution` is provided.
+   * @deprecated
    */
   max_resolution?: number;
   /**
@@ -7723,21 +7663,17 @@ export type HeadSwapCreateBody = {
    */
   assets: {
     /**
-     * Image that receives the swapped head. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * Image that receives the swapped head. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     body_file_path: string;
     /**
-     * Image of the head to place on the body. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * Image of the head to place on the body. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     head_file_path: string;
   };
@@ -7900,23 +7836,19 @@ export type ImageBackgroundRemoverCreateBody = {
    */
   assets: {
     /**
-     * The image to remove the background. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * The image to remove the background. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     image_file_path: string;
     /**
      * The image used as the new background for the image_file_path. This image will be resized to match the image in image_file_path. Please make sure the resolution between the images are similar.
      *
-     * This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     background_image_file_path?: string;
   };
@@ -8079,12 +8011,10 @@ export type PhotoColorizerCreateBody = {
    */
   assets: {
     /**
-     * The image used to generate the colorized image. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * The image used to generate the colorized image. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     image_file_path: string;
   };
@@ -8693,12 +8623,10 @@ export type AiVoiceClonerCreateBody = {
    */
   assets: {
     /**
-     * The audio used to clone the voice. This value is either
-     * - a direct URL to the file. The URL path must end in a supported file extension.
-     * - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+     * The audio used to clone the voice. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
      *
-     * See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-     *
+     * - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+     * - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
      */
     audio_file_path: string;
   };
