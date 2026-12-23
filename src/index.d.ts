@@ -294,11 +294,11 @@ export type EstimateVideoListParams = {
    */
   start_seconds?: number;
   /**
-   * The `model` of the create request. Used by `image-to-video`, `text-to-video`, `ai-ugc-ad`, `ai-video-editor`, `character-replace`. `image-to-video` and `text-to-video` default to `default`, the model the create request picks for your plan, resolution and duration. For `ai-video-editor`, omit the model or pass `default` to price the plan default.
+   * The `model` of the create request. Used by `image-to-video`, `text-to-video`, `ai-ugc-ad`, `ai-video-editor`, `character-replace`. `image-to-video` and `text-to-video` default to `default`, the model the create request picks for your plan, resolution and duration. For `ai-video-editor`, omit the model or pass `default` to price the plan default. For `character-replace`, omit the model to price `wan-animate`, the create request's default.
    */
   model?: string;
   /**
-   * The `resolution` of the create request. Used by `image-to-video`, `text-to-video`, `ai-ugc-ad`, `ai-video-editor`, `character-replace`, `audio-to-video`, `ai-video-translator`, `ai-video-upscaler`, `face-swap`. `image-to-video`, `text-to-video` and `ai-video-editor` default to the resolution the create request uses for your model and plan. `ai-video-translator` and `face-swap` default to `480p`.
+   * The `resolution` of the create request. Used by `image-to-video`, `text-to-video`, `ai-ugc-ad`, `ai-video-editor`, `character-replace`, `audio-to-video`, `ai-video-translator`, `ai-video-upscaler`, `face-swap`. `image-to-video`, `text-to-video`, `ai-video-editor` and `character-replace` default to the resolution the create request uses for your model and plan. `ai-video-translator` and `face-swap` default to `480p`.
    */
   resolution?: string;
   /**
@@ -761,9 +761,9 @@ export type FilesUploadUrlsCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -937,9 +937,9 @@ export type FaceDetectionGetResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -1100,9 +1100,9 @@ export type FaceDetectionCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -1269,9 +1269,9 @@ export type VideoProjectsListResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -1479,9 +1479,9 @@ export type VideoProjectsGetResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -1595,9 +1595,9 @@ export type VideoProjectsDeleteResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -1826,9 +1826,9 @@ export type AiTalkingPhotoCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -2017,9 +2017,9 @@ export type AiUgcAdCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -2234,9 +2234,9 @@ export type AiVideoEditorCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -2424,9 +2424,9 @@ export type AiVideoTranslatorCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -2610,9 +2610,9 @@ export type AiVideoUpscalerCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -2786,9 +2786,9 @@ export type VideoImportCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -3025,9 +3025,9 @@ export type AnimationCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -3227,9 +3227,9 @@ export type AudioToVideoCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -3470,9 +3470,9 @@ export type AutoSubtitleGeneratorCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -3706,9 +3706,9 @@ export type CharacterReplaceCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -3956,9 +3956,9 @@ export type FaceSwapCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -4316,9 +4316,9 @@ export type ImageToVideoCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -4472,7 +4472,7 @@ export type LipSyncCreateBody = {
     /**
      * Choose a lip sync mode. Pricing is per started second at the selected resolution.
      * * `lite` - Fast lip sync - best for simple videos. Costs 25 credits per second at 480p.
-     * * `standard` - Natural, accurate lip sync - best for most creators. Requires visible mouth movement in the opening seconds of the input video. Costs 25 credits per second at 480p.
+     * * `standard` - Natural, accurate lip sync - best for most creators. Requires visible mouth movement in the opening seconds of the input video. Costs 29 credits per second at 480p.
      * * `pro` - Premium fidelity with enhanced detail - best for professionals. Requires visible mouth movement in the opening seconds of the input video. Costs 50 credits per second at 480p. Requires a paid plan, a qualifying credit pack purchase or a successful Auto Reload.
      *
      * If your source is a still image, including a still image saved as a static video, use [AI Talking Photo](https://docs.magichour.ai/api-reference/video-projects/ai-talking-photo) with the original image and your audio instead.
@@ -4549,9 +4549,9 @@ export type LipSyncCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -4808,17 +4808,17 @@ export type TextToVideoCreateBody = {
    * Reference media for video generation.
    *
    * Supported models and reference media:
-   * * **`gemini-omni-1.2`**: Supports images, videos. Up to 10 references.
-   * * **`happywan`**: Supports images, videos, audio. Up to 10 references.
-   * * **`kling-3.0`**: Supports images, videos. Up to 10 references.
-   * * **`kling-4.0`**: Supports images, videos. Up to 10 references.
-   * * **`minimax-h3`**: Supports images, videos, audio. Up to 10 references. Video references must be 2–15 seconds each and 15 seconds combined, and are used in full. Audio references must be 2–15 seconds each and are used in full.
-   * * **`seedance-2.0`**: Supports images, videos, audio. Up to 10 references.
-   * * **`seedance-2.0-fast`**: Supports images, videos, audio. Up to 10 references.
-   * * **`seedance-2.0-mini`**: Supports images, videos, audio. Up to 10 references.
-   * * **`seedance-2.5`**: Supports images, videos, audio. Up to 50 references. Maximum 30 images, 10 videos and 10 audio references. The worker trims video references to 30 seconds combined and audio references to 30 seconds combined. Audio references require an image or video reference.
+   * * **`gemini-omni-1.2`**: Supports images, videos. Up to 10 references, including at most 3 videos.
+   * * **`happywan`**: Supports images, videos, audio. Up to 10 references, including at most 1 video. Audio references require an image or video reference.
+   * * **`kling-3.0`**: Supports images, videos. Up to 7 references, including at most 1 video. With a video reference, up to 4 images.
+   * * **`kling-4.0`**: Supports images, videos. Up to 10 references, including at most 1 video.
+   * * **`minimax-h3`**: Supports images, videos, audio. Up to 10 references, including at most 9 images, 3 videos, and 3 audio files. Audio references require an image or video reference. Video references must be 2–15 seconds each and 15 seconds combined, and are used in full. Audio references must be 2–15 seconds each and are used in full.
+   * * **`seedance-2.0`**: Supports images, videos, audio. Up to 10 references, including at most 3 videos and 3 audio files. Audio references require an image or video reference.
+   * * **`seedance-2.0-fast`**: Supports images, videos, audio. Up to 10 references, including at most 3 videos and 3 audio files. Audio references require an image or video reference.
+   * * **`seedance-2.0-mini`**: Supports images, videos, audio. Up to 10 references, including at most 3 videos and 3 audio files. Audio references require an image or video reference.
+   * * **`seedance-2.5`**: Supports images, videos, audio. Up to 50 references, including at most 30 images, 10 videos, and 10 audio files. Audio references require an image or video reference. The worker trims video references to 30 seconds combined and audio references to 30 seconds combined.
    * * **`veo3.1`**: Supports images. Up to 3 references. Requires `end_seconds` of 8.
-   * * **`wan-3.0`**: Supports images, videos, audio. Up to 10 references.
+   * * **`wan-3.0`**: Supports images, videos, audio. Up to 10 references, including at most 5 videos and 5 audio files. Audio references require an image or video reference.
    */
   references?: ({
     name: string;
@@ -4900,9 +4900,9 @@ export type TextToVideoCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -5140,9 +5140,9 @@ export type VideoToVideoCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -5340,9 +5340,9 @@ export type ImageProjectsGetResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -5456,9 +5456,9 @@ export type ImageProjectsDeleteResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -5627,9 +5627,9 @@ export type AiClothesChangerCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -5864,9 +5864,9 @@ export type AiFaceEditorCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -6034,9 +6034,9 @@ export type AiGifGeneratorCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -6344,9 +6344,9 @@ export type AiImageEditorCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -6522,9 +6522,9 @@ export type AiHeadshotGeneratorCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -6837,9 +6837,9 @@ export type AiImageGeneratorCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -7031,9 +7031,9 @@ export type AiImageUpscalerCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -7205,9 +7205,9 @@ export type AiMemeGeneratorCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -7375,9 +7375,9 @@ export type AiQrCodeGeneratorCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -7558,9 +7558,9 @@ export type BodySwapCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -7765,9 +7765,9 @@ export type FaceSwapPhotoCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -7953,9 +7953,9 @@ export type HeadSwapCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -8134,9 +8134,9 @@ export type ImageBackgroundRemoverCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -8306,9 +8306,9 @@ export type PhotoColorizerCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -8437,6 +8437,10 @@ export type AudioProjectsGetResponse = {
    * If an error occurred while generating the audio, credits will be refunded and this field will be updated to include the refund.
    */
   credits_charged: number;
+  /**
+   * Measured duration in seconds of the completed audio. Omitted when no measurement is available.
+   */
+  duration_seconds?: number;
   downloads: ({
     url: string;
     expires_at: string;
@@ -8497,9 +8501,9 @@ export type AudioProjectsGetResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -8613,9 +8617,9 @@ export type AudioProjectsDeleteResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -8770,9 +8774,9 @@ export type AiMusicGeneratorCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -8951,9 +8955,9 @@ export type AiVoiceClonerCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
@@ -9127,9 +9131,9 @@ export type AiVoiceGeneratorCreateResponse402 = {
    *
    * - `insufficient_credits`: Follow `next_action` when present. The billing link in `message` opens the Developer Hub.
    *
-   * - `subscription_required`: Start a subscription before retrying.
+   * - `subscription_required`: Start a subscription before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level access on supported endpoints.
    *
-   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying.
+   * - `plan_upgrade_required`: Upgrade the subscription plan before retrying. On Free, a qualifying credit pack purchase or successful Auto Reload also gives Creator-level models, durations and resolutions on supported endpoints.
    */
   code: "insufficient_credits" | "subscription_required" | "plan_upgrade_required";
   /**
