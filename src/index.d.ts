@@ -306,6 +306,10 @@ export type EstimateVideoListParams = {
    */
   audio?: boolean;
   /**
+   * Whether the create request sends `references`. If any is a video, set `has_video_reference` instead, which implies this and prices the video input. Used by `text-to-video`, where it can change the model that `default` selects. Defaults to `false`.
+   */
+  has_references?: boolean;
+  /**
    * The `style.mode` of the create request. Used by `character-replace`. Defaults to `replace`.
    */
   mode?: "replace" | "animate";
@@ -3821,7 +3825,7 @@ export type FaceSwapCreateBody = {
    */
   start_seconds: number;
   /**
-   * End time of your clip (seconds). Must be greater than start_seconds.
+   * End time of your clip (seconds). Must be greater than start_seconds and no later than the end of the video.
    */
   end_seconds: number;
   /**
@@ -4805,7 +4809,7 @@ export type TextToVideoCreateBody = {
   /**
    * Name references without @ and refer to them as @name in style.prompt. Names must be unique, ignoring case. Maximum 50 references total. Omit for no references.
    *
-   * Reference media for video generation.
+   * Reference media for video generation. If you omit `model` or set it to `default`, the API selects a model that supports references.
    *
    * Supported models and reference media:
    * * **`gemini-omni-1.2`**: Supports images, videos. Up to 10 references, including at most 3 videos.
