@@ -4141,7 +4141,7 @@ export type ImageToVideoCreateBody = {
    */
   resolution?: "360p" | "480p" | "720p" | "1080p" | "4k";
   /**
-   * Whether to include audio in the video. Defaults to `false` if not specified.
+   * Set to `true` to generate sound. For current model names, audio defaults to `false` even if `style.prompt` includes dialogue.
    *
    * Audio support varies by model:
    * * **`gemini-omni-1.2`**: Toggle-able: no additional credits for audio
@@ -4169,7 +4169,7 @@ export type ImageToVideoCreateBody = {
    */
   style?: {
     /**
-     * The prompt used for the video. Maximum length depends on the model that runs, in characters:
+     * Describe the scene. For dialogue or narration, choose a model that supports audio and set `"audio": true` at the top level. The model determines the character limit.
      *
      * * **`gemini-omni-1.2`**: 10000 characters.
      * * **`happywan`**: 10000 characters.
@@ -4748,7 +4748,7 @@ export type TextToVideoCreateBody = {
    */
   model?: "default" | "minimax-h3" | "kling-4.5-preview" | "kling-4.0" | "kling-3.0" | "ltx-2.5" | "wan-2.2" | "seedance-2.5" | "wan-3.0" | "happywan" | "seedance-2.0-mini" | "veo3.1" | "veo3.1-lite" | "seedance-2.0" | "kling-2.6" | "gemini-omni-1.2" | "gemini-omni-1.1" | "seedance-2.0-fast" | "seedance-1.5" | "sora-2" | "ltx-2.3" | "ltx-2" | "kling-2.5" | "kling-1.6" | "seedance" | "kling-2.5-audio" | "veo3.1-audio";
   /**
-   * Whether to include audio in the video. Defaults to `false` if not specified.
+   * Set to `true` to generate sound. For current model names, audio defaults to `false` even if `style.prompt` includes dialogue.
    *
    * Audio support varies by model:
    * * **`gemini-omni-1.2`**: Toggle-able: no additional credits for audio
@@ -4773,7 +4773,7 @@ export type TextToVideoCreateBody = {
   audio?: boolean;
   style: {
     /**
-     * The prompt used for the video. Maximum length depends on the model that runs, in characters:
+     * Describe the scene. For dialogue or narration, choose a model that supports audio and set `"audio": true` at the top level. The model determines the character limit.
      *
      * * **`gemini-omni-1.2`**: 10000 characters.
      * * **`happywan`**: 10000 characters.
