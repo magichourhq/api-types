@@ -81,7 +81,7 @@ export type AccountListResponse = {
      * - `payment_failed`: the last refill failed and Auto Reload is paused. In [Developer Billing](https://magichour.ai/developer?tab=analytics-billing), update the payment method in Auto Reload and turn it back on.
      * - `spending_limit_reached`: the monthly limit blocked the last refill.
      *
-     * After an `insufficient_credits` rejection, resubmit the same request once `credits` covers its `credits_required`. If the rejection omits that field, estimate the same request first.
+     * After an `insufficient_credits` rejection, resubmit the same request, including any `model` and `resolution` from the rejection, once `credits` covers its `credits_required`. If the rejection omits that field, estimate the same request first.
      */
     status: "disabled" | "active" | "auto_reload_pending" | "payment_failed" | "spending_limit_reached";
   };
@@ -185,7 +185,7 @@ export type EstimateImageListParams = {
    */
   tool: "ai-image-generator" | "ai-image-editor" | "ai-image-upscaler" | "body-swap" | "head-swap" | "face-swap-photo" | "ai-clothes-changer" | "ai-face-editor" | "ai-gif-generator" | "ai-headshot-generator" | "ai-meme-generator" | "ai-qr-code-generator" | "image-background-remover" | "photo-colorizer";
   /**
-   * The `model` of the create request. Used by `ai-image-generator`, `ai-image-editor`. Omit it or pass `default` to price the model the create request uses for your plan.
+   * The `model` of the create request. Used by `ai-image-generator`, `ai-image-editor`. Omit it or pass `default` for your plan's default model. For `ai-image-editor`, that can overestimate the charge, so name a model.
    */
   model?: string;
   /**
@@ -327,6 +327,14 @@ export type EstimateVideoListResponse = {
    * Credits a create request with these fields charges.
    */
   estimated_credits: number;
+  /**
+   * Model used for `estimated_credits`. Only returned for `image-to-video` and `text-to-video`.
+   */
+  model?: string;
+  /**
+   * Resolution used for `estimated_credits`. Only returned for `image-to-video` and `text-to-video`.
+   */
+  resolution?: string;
 };
 
 /**
@@ -783,9 +791,17 @@ export type FilesUploadUrlsCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -793,7 +809,7 @@ export type FilesUploadUrlsCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -959,9 +975,17 @@ export type FaceDetectionGetResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -969,7 +993,7 @@ export type FaceDetectionGetResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -1122,9 +1146,17 @@ export type FaceDetectionCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -1132,7 +1164,7 @@ export type FaceDetectionCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -1291,9 +1323,17 @@ export type VideoProjectsListResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -1301,7 +1341,7 @@ export type VideoProjectsListResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -1501,9 +1541,17 @@ export type VideoProjectsGetResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -1511,7 +1559,7 @@ export type VideoProjectsGetResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -1617,9 +1665,17 @@ export type VideoProjectsDeleteResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -1627,7 +1683,7 @@ export type VideoProjectsDeleteResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -1848,9 +1904,17 @@ export type AiTalkingPhotoCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -1858,7 +1922,7 @@ export type AiTalkingPhotoCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -2039,9 +2103,17 @@ export type AiUgcAdCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -2049,7 +2121,7 @@ export type AiUgcAdCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -2256,9 +2328,17 @@ export type AiVideoEditorCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -2266,7 +2346,7 @@ export type AiVideoEditorCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -2446,9 +2526,17 @@ export type AiVideoTranslatorCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -2456,7 +2544,7 @@ export type AiVideoTranslatorCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -2632,9 +2720,17 @@ export type AiVideoUpscalerCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -2642,7 +2738,7 @@ export type AiVideoUpscalerCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -2808,9 +2904,17 @@ export type VideoImportCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -2818,7 +2922,7 @@ export type VideoImportCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -3047,9 +3151,17 @@ export type AnimationCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -3057,7 +3169,7 @@ export type AnimationCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -3249,9 +3361,17 @@ export type AudioToVideoCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -3259,7 +3379,7 @@ export type AudioToVideoCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -3492,9 +3612,17 @@ export type AutoSubtitleGeneratorCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -3502,7 +3630,7 @@ export type AutoSubtitleGeneratorCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -3728,9 +3856,17 @@ export type CharacterReplaceCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -3738,7 +3874,7 @@ export type CharacterReplaceCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -3978,9 +4114,17 @@ export type FaceSwapCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -3988,7 +4132,7 @@ export type FaceSwapCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -4117,8 +4261,7 @@ export type ImageToVideoCreateBody = {
    */
   model?: "default" | "minimax-h3" | "kling-4.5-preview" | "kling-4.0" | "kling-3.0" | "ltx-2.5" | "wan-2.2" | "seedance-2.5" | "wan-3.0" | "happywan" | "seedance-2.0-mini" | "veo3.1" | "veo3.1-lite" | "seedance-2.0" | "kling-2.6" | "gemini-omni-1.2" | "gemini-omni-1.1" | "seedance-2.0-fast" | "seedance-1.5" | "sora-2" | "ltx-2.3" | "ltx-2" | "kling-2.5" | "kling-1.6" | "seedance" | "kling-2.5-audio" | "veo3.1-audio";
   /**
-   * If you omit the resolution and legacy quality settings, the API uses `720p` for models that support it and the lowest supported resolution for other models. On Free before a qualifying credit pack purchase or successful Auto Reload, omitting `model` or setting it to `default` uses `480p` instead.
-   * If you select a model, specify a resolution your account and model support, such as `480p` for `ltx-2.5`.
+   * If you omit the resolution and legacy quality settings, the API uses `720p` for models that support it and the lowest supported resolution for other models. On Free before a qualifying credit pack purchase or successful Auto Reload, the API uses `480p` instead. Estimates and `insufficient_credits` responses include the priced `model` and `resolution`. Send both in the create request to keep that price after buying credits.
    *
    * * **`gemini-omni-1.2`**: Supports 360p, 720p, 1080p, 4k.
    * * **`happywan`**: Supports 480p, 720p, 1080p.
@@ -4338,9 +4481,17 @@ export type ImageToVideoCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -4348,7 +4499,7 @@ export type ImageToVideoCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -4571,9 +4722,17 @@ export type LipSyncCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -4581,7 +4740,7 @@ export type LipSyncCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -4697,8 +4856,7 @@ export type TextToVideoCreateBody = {
    */
   orientation?: "portrait" | "landscape" | "square";
   /**
-   * If you omit the resolution and legacy quality settings, the API uses `720p` for models that support it and the lowest supported resolution for other models. On Free before a qualifying credit pack purchase or successful Auto Reload, omitting `model` or setting it to `default` uses `480p` instead.
-   * If you select a model, specify a resolution your account and model support, such as `480p` for `ltx-2.5`.
+   * If you omit the resolution and legacy quality settings, the API uses `720p` for models that support it and the lowest supported resolution for other models. On Free before a qualifying credit pack purchase or successful Auto Reload, the API uses `480p` instead. Estimates and `insufficient_credits` responses include the priced `model` and `resolution`. Send both in the create request to keep that price after buying credits.
    *
    * * **`gemini-omni-1.2`**: Supports 360p, 720p, 1080p, 4k.
    * * **`happywan`**: Supports 480p, 720p, 1080p.
@@ -4922,9 +5080,17 @@ export type TextToVideoCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -4932,7 +5098,7 @@ export type TextToVideoCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -5162,9 +5328,17 @@ export type VideoToVideoCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -5172,7 +5346,7 @@ export type VideoToVideoCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -5362,9 +5536,17 @@ export type ImageProjectsGetResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -5372,7 +5554,7 @@ export type ImageProjectsGetResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -5478,9 +5660,17 @@ export type ImageProjectsDeleteResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -5488,7 +5678,7 @@ export type ImageProjectsDeleteResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -5649,9 +5839,17 @@ export type AiClothesChangerCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -5659,7 +5857,7 @@ export type AiClothesChangerCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -5886,9 +6084,17 @@ export type AiFaceEditorCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -5896,7 +6102,7 @@ export type AiFaceEditorCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -6056,9 +6262,17 @@ export type AiGifGeneratorCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -6066,7 +6280,7 @@ export type AiGifGeneratorCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -6138,7 +6352,7 @@ export type AiImageEditorCreateBody = {
    * The AI model to use for image editing. Each model has different capabilities and costs.
    *
    * **Models:**
-   * - `default` - Use the model we recommend, which will change over time. This is recommended unless you need a specific model. This is the default behavior.
+   * - `default` - Use the model we recommend, which will change over time. This is recommended unless you need a specific model. This is the default behavior. Paid requests with more than 3 input images or a saved item use `nano-banana`.
    * - `flux-2-klein` - from 5 credits/image
    *   - Supported resolutions: 640px, 1k, 2k
    *   - Available for tiers: free, creator, pro, business
@@ -6366,9 +6580,17 @@ export type AiImageEditorCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -6376,7 +6598,7 @@ export type AiImageEditorCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -6544,9 +6766,17 @@ export type AiHeadshotGeneratorCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -6554,7 +6784,7 @@ export type AiHeadshotGeneratorCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -6859,9 +7089,17 @@ export type AiImageGeneratorCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -6869,7 +7107,7 @@ export type AiImageGeneratorCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -7053,9 +7291,17 @@ export type AiImageUpscalerCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -7063,7 +7309,7 @@ export type AiImageUpscalerCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -7227,9 +7473,17 @@ export type AiMemeGeneratorCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -7237,7 +7491,7 @@ export type AiMemeGeneratorCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -7397,9 +7651,17 @@ export type AiQrCodeGeneratorCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -7407,7 +7669,7 @@ export type AiQrCodeGeneratorCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -7580,9 +7842,17 @@ export type BodySwapCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -7590,7 +7860,7 @@ export type BodySwapCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -7787,9 +8057,17 @@ export type FaceSwapPhotoCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -7797,7 +8075,7 @@ export type FaceSwapPhotoCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -7862,11 +8140,11 @@ export type HeadSwapCreateBody = {
    */
   name?: string;
   /**
-   * 1k and 2k require a paid account. This setting overrides `max_resolution`.
+   * Use `640px` or omit all size settings for Qwen Image 2.1. It keeps the body image's shape with a 640px long edge. In group photos it targets the largest detected person, and other people may also change. `1k` and `2k` use Qwen Edit and require a paid account.
    */
   resolution?: "640px" | "1k" | "2k";
   /**
-   * Deprecated: use `resolution`. Still accepted as a larger-dimension cap, limited by your plan (up to 2048px). Ignored when `resolution` is provided.
+   * Deprecated: use `resolution`. Still accepted with Qwen Edit as a larger-dimension cap, limited by your plan (up to 2048px). Ignored when `resolution` is provided.
    * @deprecated
    */
   max_resolution?: number;
@@ -7975,9 +8253,17 @@ export type HeadSwapCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -7985,7 +8271,7 @@ export type HeadSwapCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -8156,9 +8442,17 @@ export type ImageBackgroundRemoverCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -8166,7 +8460,7 @@ export type ImageBackgroundRemoverCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -8328,9 +8622,17 @@ export type PhotoColorizerCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -8338,7 +8640,7 @@ export type PhotoColorizerCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -8523,9 +8825,17 @@ export type AudioProjectsGetResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -8533,7 +8843,7 @@ export type AudioProjectsGetResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -8639,9 +8949,17 @@ export type AudioProjectsDeleteResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -8649,7 +8967,7 @@ export type AudioProjectsDeleteResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -8796,9 +9114,17 @@ export type AiMusicGeneratorCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -8806,7 +9132,7 @@ export type AiMusicGeneratorCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -8977,9 +9303,17 @@ export type AiVoiceClonerCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -8987,7 +9321,7 @@ export type AiVoiceClonerCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
@@ -9153,9 +9487,17 @@ export type AiVoiceGeneratorCreateResponse402 = {
    */
   credits_available?: number;
   /**
-   * Credits the request costs. Resubmit the same request once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
+   * Credits the request costs. Resubmit the same request, including any `model` and `resolution` from the rejection, once the account balance from `GET /v1/account` reaches this. Only present for `insufficient_credits`.
    */
   credits_required?: number;
+  /**
+   * Model used for `credits_required`. Send it back when you retry, because buying credits can change the default. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  model?: string;
+  /**
+   * Resolution used for `credits_required`. Send it back with `model` when you retry to keep the quoted price. Only present for `insufficient_credits` on Text-to-Video and Image-to-Video.
+   */
+  resolution?: string;
   /**
    * Recovery for `insufficient_credits` when an Auto Reload refill is processing, paused, or blocked by its monthly limit.
    *
@@ -9163,7 +9505,7 @@ export type AiVoiceGeneratorCreateResponse402 = {
    * - `update_payment_method`: Open the billing link in `message`, update the payment method in Auto Reload, and turn it back on.
    * - `buy_credits`: The monthly limit blocked this refill. Use the billing link in `message` to buy a one-time credit pack.
    *
-   * Resubmit the same request once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
+   * Resubmit the same request, including any `model` and `resolution` from the rejection, once `GET /v1/account` reports enough `credits` to cover the rejection's `credits_required`. If the rejection omits that field, estimate the same request first.
    */
   next_action?: {
     type: "check_balance" | "update_payment_method" | "buy_credits";
