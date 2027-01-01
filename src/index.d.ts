@@ -1446,7 +1446,7 @@ export type VideoProjectsGetResponse = {
    */
   total_frame_cost: number;
   /**
-   * The amount of credits deducted from your account to generate the video. If the status is not 'complete', this value is an estimate and may be adjusted upon completion based on the actual FPS of the output video.
+   * The amount of credits deducted from your account to generate the video. For tools that charge an estimate at submission, the amount can change when processing completes.
    *
    * If video generation fails, credits will be refunded, and this field will be updated to include the refund.
    */
@@ -1838,7 +1838,7 @@ export type AiTalkingPhotoCreateResponse = {
    */
   estimated_frame_cost: number;
   /**
-   * The amount of credits deducted from your account to generate the video. If the status is not 'complete', this value is an estimate and may be adjusted upon completion based on the actual FPS of the output video.
+   * The amount of credits deducted from your account to generate the video. For tools that charge an estimate at submission, the amount can change when processing completes.
    *
    * If video generation fails, credits will be refunded, and this field will be updated to include the refund.
    */
@@ -2037,7 +2037,7 @@ export type AiUgcAdCreateResponse = {
    */
   estimated_frame_cost: number;
   /**
-   * The amount of credits deducted from your account to generate the video. If the status is not 'complete', this value is an estimate and may be adjusted upon completion based on the actual FPS of the output video.
+   * The amount of credits deducted from your account to generate the video. For tools that charge an estimate at submission, the amount can change when processing completes.
    *
    * If video generation fails, credits will be refunded, and this field will be updated to include the refund.
    */
@@ -2262,7 +2262,7 @@ export type AiVideoEditorCreateResponse = {
    */
   estimated_frame_cost: number;
   /**
-   * The amount of credits deducted from your account to generate the video. If the status is not 'complete', this value is an estimate and may be adjusted upon completion based on the actual FPS of the output video.
+   * The amount of credits deducted from your account to generate the video. For tools that charge an estimate at submission, the amount can change when processing completes.
    *
    * If video generation fails, credits will be refunded, and this field will be updated to include the refund.
    */
@@ -2460,7 +2460,7 @@ export type AiVideoTranslatorCreateResponse = {
    */
   estimated_frame_cost: number;
   /**
-   * The amount of credits deducted from your account to generate the video. If the status is not 'complete', this value is an estimate and may be adjusted upon completion based on the actual FPS of the output video.
+   * The amount of credits deducted from your account to generate the video. For tools that charge an estimate at submission, the amount can change when processing completes.
    *
    * If video generation fails, credits will be refunded, and this field will be updated to include the refund.
    */
@@ -2654,7 +2654,7 @@ export type AiVideoUpscalerCreateResponse = {
    */
   estimated_frame_cost: number;
   /**
-   * The amount of credits deducted from your account to generate the video. If the status is not 'complete', this value is an estimate and may be adjusted upon completion based on the actual FPS of the output video.
+   * The amount of credits deducted from your account to generate the video. For tools that charge an estimate at submission, the amount can change when processing completes.
    *
    * If video generation fails, credits will be refunded, and this field will be updated to include the refund.
    */
@@ -2838,7 +2838,7 @@ export type VideoImportCreateResponse = {
    */
   estimated_frame_cost: number;
   /**
-   * The amount of credits deducted from your account to generate the video. If the status is not 'complete', this value is an estimate and may be adjusted upon completion based on the actual FPS of the output video.
+   * The amount of credits deducted from your account to generate the video. For tools that charge an estimate at submission, the amount can change when processing completes.
    *
    * If video generation fails, credits will be refunded, and this field will be updated to include the refund.
    */
@@ -3085,7 +3085,7 @@ export type AnimationCreateResponse = {
    */
   estimated_frame_cost: number;
   /**
-   * The amount of credits deducted from your account to generate the video. If the status is not 'complete', this value is an estimate and may be adjusted upon completion based on the actual FPS of the output video.
+   * The amount of credits deducted from your account to generate the video. For tools that charge an estimate at submission, the amount can change when processing completes.
    *
    * If video generation fails, credits will be refunded, and this field will be updated to include the refund.
    */
@@ -3295,7 +3295,7 @@ export type AudioToVideoCreateResponse = {
    */
   estimated_frame_cost: number;
   /**
-   * The amount of credits deducted from your account to generate the video. If the status is not 'complete', this value is an estimate and may be adjusted upon completion based on the actual FPS of the output video.
+   * The amount of credits deducted from your account to generate the video. For tools that charge an estimate at submission, the amount can change when processing completes.
    *
    * If video generation fails, credits will be refunded, and this field will be updated to include the refund.
    */
@@ -3546,7 +3546,7 @@ export type AutoSubtitleGeneratorCreateResponse = {
    */
   estimated_frame_cost: number;
   /**
-   * The amount of credits deducted from your account to generate the video. If the status is not 'complete', this value is an estimate and may be adjusted upon completion based on the actual FPS of the output video.
+   * The amount of credits deducted from your account to generate the video. For tools that charge an estimate at submission, the amount can change when processing completes.
    *
    * If video generation fails, credits will be refunded, and this field will be updated to include the refund.
    */
@@ -3790,7 +3790,7 @@ export type CharacterReplaceCreateResponse = {
    */
   estimated_frame_cost: number;
   /**
-   * The amount of credits deducted from your account to generate the video. If the status is not 'complete', this value is an estimate and may be adjusted upon completion based on the actual FPS of the output video.
+   * The amount of credits deducted from your account to generate the video. For tools that charge an estimate at submission, the amount can change when processing completes.
    *
    * If video generation fails, credits will be refunded, and this field will be updated to include the refund.
    */
@@ -4048,7 +4048,7 @@ export type FaceSwapCreateResponse = {
    */
   estimated_frame_cost: number;
   /**
-   * The amount of credits deducted from your account to generate the video. If the status is not 'complete', this value is an estimate and may be adjusted upon completion based on the actual FPS of the output video.
+   * The amount of credits deducted from your account to generate the video. For tools that charge an estimate at submission, the amount can change when processing completes.
    *
    * If video generation fails, credits will be refunded, and this field will be updated to include the refund.
    */
@@ -4415,7 +4415,7 @@ export type ImageToVideoCreateResponse = {
    */
   estimated_frame_cost: number;
   /**
-   * The amount of credits deducted from your account to generate the video. If the status is not 'complete', this value is an estimate and may be adjusted upon completion based on the actual FPS of the output video.
+   * The amount of credits deducted from your account to generate the video. For tools that charge an estimate at submission, the amount can change when processing completes.
    *
    * If video generation fails, credits will be refunded, and this field will be updated to include the refund.
    */
@@ -4656,7 +4656,7 @@ export type LipSyncCreateResponse = {
    */
   estimated_frame_cost: number;
   /**
-   * The amount of credits deducted from your account to generate the video. If the status is not 'complete', this value is an estimate and may be adjusted upon completion based on the actual FPS of the output video.
+   * The amount of credits deducted from your account to generate the video. For tools that charge an estimate at submission, the amount can change when processing completes.
    *
    * If video generation fails, credits will be refunded, and this field will be updated to include the refund.
    */
@@ -5014,7 +5014,7 @@ export type TextToVideoCreateResponse = {
    */
   estimated_frame_cost: number;
   /**
-   * The amount of credits deducted from your account to generate the video. If the status is not 'complete', this value is an estimate and may be adjusted upon completion based on the actual FPS of the output video.
+   * The amount of credits deducted from your account to generate the video. For tools that charge an estimate at submission, the amount can change when processing completes.
    *
    * If video generation fails, credits will be refunded, and this field will be updated to include the refund.
    */
@@ -5262,7 +5262,7 @@ export type VideoToVideoCreateResponse = {
    */
   estimated_frame_cost: number;
   /**
-   * The amount of credits deducted from your account to generate the video. If the status is not 'complete', this value is an estimate and may be adjusted upon completion based on the actual FPS of the output video.
+   * The amount of credits deducted from your account to generate the video. For tools that charge an estimate at submission, the amount can change when processing completes.
    *
    * If video generation fails, credits will be refunded, and this field will be updated to include the refund.
    */
@@ -6369,10 +6369,22 @@ export type AiImageEditorCreateBody = {
    *   - Supported resolutions: 640px, 1k, 2k, 4k
    *   - Available for tiers: creator, pro, business
    *   - Max additional input images: 9
+   * - `gpt-image-2.6-sunburst` - from 100 credits/image
+   *   - Supported resolutions: 1k
+   *   - Available for tiers: creator, pro, business
+   *   - Max additional input images: 4
    * - `krea-2` - from 10 credits/image
    *   - Supported resolutions: 640px, 1k
    *   - Available for tiers: free, creator, pro, business
    *   - Max additional input images: 1
+   * - `mai-image-2.7` - from 75 credits/image
+   *   - Supported resolutions: 1k
+   *   - Available for tiers: creator, pro, business
+   *   - Max additional input images: 4
+   * - `mai-image-2.7-flash` - from 25 credits/image
+   *   - Supported resolutions: 1k
+   *   - Available for tiers: creator, pro, business
+   *   - Max additional input images: 4
    * - `nano-banana` - from 50 credits/image
    *   - Supported resolutions: 640px, 1k
    *   - Available for tiers: creator, pro, business
@@ -6423,9 +6435,9 @@ export type AiImageEditorCreateBody = {
    *   - Max additional input images: 9
    *
    */
-  model?: "default" | "qwen-image-2.1" | "gpt-image-2" | "flux-2-klein" | "flux-3-klein" | "nano-banana-3" | "nano-banana-pro" | "seedream-v5-pro" | "seedream-v5-flash" | "seedream-v4.5" | "nano-banana-2.1" | "qwen-edit" | "nano-banana-2-lite" | "krea-2" | "gpt-image-2.5-flare" | "seedream-v4" | "nano-banana" | "nano-banana-2";
+  model?: "default" | "qwen-image-2.1" | "gpt-image-2" | "flux-2-klein" | "flux-3-klein" | "nano-banana-3" | "nano-banana-pro" | "seedream-v5-pro" | "seedream-v5-flash" | "seedream-v4.5" | "nano-banana-2.1" | "qwen-edit" | "nano-banana-2-lite" | "krea-2" | "gpt-image-2.5-flare" | "gpt-image-2.6-sunburst" | "mai-image-2.7" | "mai-image-2.7-flash" | "seedream-v4" | "nano-banana" | "nano-banana-2";
   /**
-   * The aspect ratio of the output image(s). If not specified, defaults to `auto`. Ignored for `krea-2` and `flux-2-klein` when an input image is provided; the output keeps the source image's aspect ratio.
+   * The aspect ratio of the output image(s). If not specified, defaults to `auto`. Ignored for `flux-2-klein`, `krea-2`, `mai-image-2.7`, and `mai-image-2.7-flash` when an input image is provided; the output keeps the source image's aspect ratio.
    */
   aspect_ratio?: "auto" | "16:9" | "9:16" | "4:3" | "3:2" | "1:1" | "4:5" | "2:3";
   /**
@@ -6443,7 +6455,10 @@ export type AiImageEditorCreateBody = {
    * - `flux-3-klein` - 640px, 1k, 2k
    * - `gpt-image-2` - 640px, 1k, 2k, 4k
    * - `gpt-image-2.5-flare` - 640px, 1k, 2k, 4k
+   * - `gpt-image-2.6-sunburst` - 1k
    * - `krea-2` - 640px, 1k
+   * - `mai-image-2.7` - 1k
+   * - `mai-image-2.7-flash` - 1k
    * - `nano-banana` - 640px, 1k
    * - `nano-banana-2` - 640px, 1k, 2k, 4k
    * - `nano-banana-2-lite` - 640px, 1k
@@ -6877,10 +6892,22 @@ export type AiImageGeneratorCreateBody = {
    *   - Supported resolutions: 640px, 1k, 2k, 4k
    *   - Available for tiers: creator, pro, business
    *   - Image count allowed: 1, 2, 3, 4
+   * - `gpt-image-2.6-sunburst` - from 100 credits/image
+   *   - Supported resolutions: 1k
+   *   - Available for tiers: creator, pro, business
+   *   - Image count allowed: 1, 2, 3, 4
    * - `krea-2` - from 10 credits/image
    *   - Supported resolutions: 640px, 1k
    *   - Available for tiers: free, creator, pro, business
    *   - Image count allowed: 1
+   * - `mai-image-2.7` - from 75 credits/image
+   *   - Supported resolutions: 1k
+   *   - Available for tiers: creator, pro, business
+   *   - Image count allowed: 1, 2, 3, 4
+   * - `mai-image-2.7-flash` - from 25 credits/image
+   *   - Supported resolutions: 1k
+   *   - Available for tiers: creator, pro, business
+   *   - Image count allowed: 1, 2, 3, 4
    * - `nano-banana` - from 50 credits/image
    *   - Supported resolutions: 640px, 1k
    *   - Available for tiers: creator, pro, business
@@ -6934,7 +6961,7 @@ export type AiImageGeneratorCreateBody = {
    * - `seedream` - Use `seedream-v4` instead.
    *
    */
-  model?: "default" | "z-image-turbo" | "gpt-image-2" | "qwen-image-2.1" | "flux-2-klein" | "flux-3-klein" | "nano-banana-3" | "nano-banana-2.1" | "nano-banana-pro" | "krea-2" | "seedream-v5-pro" | "seedream-v5-flash" | "seedream-v4.5" | "nano-banana-2-lite" | "gpt-image-2.5-flare" | "seedream-v4" | "nano-banana" | "flux-schnell" | "nano-banana-2" | "seedream";
+  model?: "default" | "z-image-turbo" | "gpt-image-2" | "qwen-image-2.1" | "flux-2-klein" | "flux-3-klein" | "nano-banana-3" | "nano-banana-2.1" | "nano-banana-pro" | "krea-2" | "seedream-v5-pro" | "seedream-v5-flash" | "seedream-v4.5" | "nano-banana-2-lite" | "gpt-image-2.5-flare" | "gpt-image-2.6-sunburst" | "mai-image-2.7" | "mai-image-2.7-flash" | "seedream-v4" | "nano-banana" | "flux-schnell" | "nano-banana-2" | "seedream";
   /**
    * The aspect ratio of the output image(s). If not specified, defaults to `1:1` (square).
    */
@@ -6955,7 +6982,10 @@ export type AiImageGeneratorCreateBody = {
    * - `flux-schnell` - 640px, 1k, 2k
    * - `gpt-image-2` - 640px, 1k, 2k, 4k
    * - `gpt-image-2.5-flare` - 640px, 1k, 2k, 4k
+   * - `gpt-image-2.6-sunburst` - 1k
    * - `krea-2` - 640px, 1k
+   * - `mai-image-2.7` - 1k
+   * - `mai-image-2.7-flash` - 1k
    * - `nano-banana` - 640px, 1k
    * - `nano-banana-2` - 640px, 1k, 2k, 4k
    * - `nano-banana-2-lite` - 640px, 1k
